@@ -1,0 +1,293 @@
+{
+  "rule": "First training demonstration of each class in frozen manifest, sampled position8",
+  "examples": [
+    {
+      "demo_id": "UsbPlug_13",
+      "task": "UsbPlug",
+      "label": 0,
+      "number": 13,
+      "files": {
+        "camera1.mp4": {
+          "path": "UsbPlug/UsbPlug_13_camera1.mp4",
+          "bytes": 1727750,
+          "sha256": "28b289a4e884a54b9bdbb8296b5e4489e695963f1f3e4bd16b8d9b9c182b7f83",
+          "git_oid": "ea0622b917e3a6e2fb782c37cd058788383fe452"
+        },
+        "camera2.mp4": {
+          "path": "UsbPlug/UsbPlug_13_camera2.mp4",
+          "bytes": 1660421,
+          "sha256": "22e4c5d962b54b88211e66c7ea88117f2aa386fa5aac8704e33f3cc306f11e86",
+          "git_oid": "cf588292974e62f40760451856d611edf176e67e"
+        },
+        "camera3.mp4": {
+          "path": "UsbPlug/UsbPlug_13_camera3.mp4",
+          "bytes": 2576252,
+          "sha256": "c7d7420a95fd2d106ca4be0848a3aca69a129d728667b8da2b2b34328a312baf",
+          "git_oid": "a62937a56757c4d32901023dee4dfecc98a08da3"
+        },
+        "traj.csv": {
+          "path": "UsbPlug/UsbPlug_13_traj.csv",
+          "bytes": 53952,
+          "sha256": "3542325630594354f33112185b1e64380f06ed7a408a548cbf89f89bb21b8cd1",
+          "git_oid": "b518093aa842f5808278bfb6f5521687de0ad68c"
+        }
+      },
+      "bytes": 6018375,
+      "source_signature": "e31809e34e4be01f0da9c3ecfc31a1aa5afce68a335f000bf76fbd31b37a1c0a",
+      "split": "train",
+      "duplicate_group": "UsbPlug_13"
+    },
+    {
+      "demo_id": "PullDrawer_4",
+      "task": "PullDrawer",
+      "label": 1,
+      "number": 4,
+      "files": {
+        "camera1.mp4": {
+          "path": "PullDrawer/PullDrawer_4_camera1.mp4",
+          "bytes": 2953586,
+          "sha256": "f624b738a2b4c0d99ac4401e68595751921fc8fc0bf55a0ecc74bfacd31feea7",
+          "git_oid": "956b8cb5a21d5215c852c50d0af93e97766c3dd8"
+        },
+        "camera2.mp4": {
+          "path": "PullDrawer/PullDrawer_4_camera2.mp4",
+          "bytes": 1964972,
+          "sha256": "8589715e09e952ae9043be5b2e945528d322882149c192b467bddf7ce0e01e77",
+          "git_oid": "16a33b5cdad04acfc53b7400e2dff58255339005"
+        },
+        "camera3.mp4": {
+          "path": "PullDrawer/PullDrawer_4_camera3.mp4",
+          "bytes": 4145382,
+          "sha256": "3cc899cbee1a0b8fd33c84f90bce1ae6dca8ed0d838680e6efd93ecd24e9009f",
+          "git_oid": "8f246ea23204b7dfea067f0026c71ac08afc75ec"
+        },
+        "traj.csv": {
+          "path": "PullDrawer/PullDrawer_4_traj.csv",
+          "bytes": 67594,
+          "sha256": "8cd6ea2ea6b4b2ababef98897ddd5ec7da1dc4c656f10ff4e08e3b6059ae92ea",
+          "git_oid": "7139e859e3b7d49db9cd842b6bba5682459643b4"
+        }
+      },
+      "bytes": 9131534,
+      "source_signature": "16b11616a329b21eb18b8aa33f6b15bbe4adc2d1634f284f5fc82d793439b962",
+      "split": "train",
+      "duplicate_group": "PullDrawer_4"
+    },
+    {
+      "demo_id": "PourWater_10",
+      "task": "PourWater",
+      "label": 2,
+      "number": 10,
+      "files": {
+        "camera1.mp4": {
+          "path": "PourWater/PourWater_10_camera1.mp4",
+          "bytes": 2484134,
+          "sha256": "d069c82fbe6b2bc90c40d04b48f24bb6f8ea2d506534a610f414b68a2def14ad",
+          "git_oid": "a43c8674a4e8870d32e35c43a3e04aed670a77ea"
+        },
+        "camera2.mp4": {
+          "path": "PourWater/PourWater_10_camera2.mp4",
+          "bytes": 2188777,
+          "sha256": "788269b396e1c1d4b74c91f039780c61abe888bf83aa902805f0f35488c09ddb",
+          "git_oid": "828fd74c05e0c47003e4a7f139d2bcbccb8581dc"
+        },
+        "camera3.mp4": {
+          "path": "PourWater/PourWater_10_camera3.mp4",
+          "bytes": 3695935,
+          "sha256": "0207f5da17764efd9a78edd873882f9fcc6983924e4cfe933d6d6cc056c167d2",
+          "git_oid": "1b17587ce32a2cb83757e06398ba772cad8192c6"
+        },
+        "traj.csv": {
+          "path": "PourWater/PourWater_10_traj.csv",
+          "bytes": 66366,
+          "sha256": "c3feb369ee78d749a28f7e6fcc8c5dde94690fb57c5c2ac1977db7a6bef96067",
+          "git_oid": "4f7b19a6f54e29fc2755a816a10c6fa1bee2cda5"
+        }
+      },
+      "bytes": 8435212,
+      "source_signature": "61fbd05bdd4353f720023bb9e2d4c5e6709addea755cf923120a96d4aef79fa9",
+      "split": "train",
+      "duplicate_group": "PourWater_10"
+    },
+    {
+      "demo_id": "Stir_1",
+      "task": "Stir",
+      "label": 3,
+      "number": 1,
+      "files": {
+        "camera1.mp4": {
+          "path": "Stir/Stir_1_camera1.mp4",
+          "bytes": 2425343,
+          "sha256": "5850bff26832db4a720ede0a853c573d88440c4431999f2df05b17bc9b238aec",
+          "git_oid": "cbd924daa801b187a89665fec84be5262a1496b4"
+        },
+        "camera2.mp4": {
+          "path": "Stir/Stir_1_camera2.mp4",
+          "bytes": 2447013,
+          "sha256": "c312732433a43ec706fa190b1e9254b7ac53323df7a8ef3c014f69608e0877e3",
+          "git_oid": "e482aa6faf302bbeeb8d403283ed4c247b4d7000"
+        },
+        "camera3.mp4": {
+          "path": "Stir/Stir_1_camera3.mp4",
+          "bytes": 2657815,
+          "sha256": "1717987283d2d75abd257533c48a864675d0b6ee44fd961bb93063a8b11fb606",
+          "git_oid": "3aef502f3e7c36ccc44bdf604d3bf4de18680033"
+        },
+        "traj.csv": {
+          "path": "Stir/Stir_1_traj.csv",
+          "bytes": 54026,
+          "sha256": "547319c8e3686f05931513e6a7dcc7fa2a8907b9bbf6b181465bc3086eea43b4",
+          "git_oid": "e7b18b8c7d0708f3be9c9832f320e7d89e19b127"
+        }
+      },
+      "bytes": 7584197,
+      "source_signature": "a905c0e855665690bca0f6da2c9e2d303b1c5e40706fc9d8d95b7770d90692bb",
+      "split": "train",
+      "duplicate_group": "Stir_1"
+    },
+    {
+      "demo_id": "WipeBoard_1",
+      "task": "WipeBoard",
+      "label": 4,
+      "number": 1,
+      "files": {
+        "camera1.mp4": {
+          "path": "WipeBoard/WipeBoard_1_camera1.mp4",
+          "bytes": 2743208,
+          "sha256": "4885c41b5a178cf5f03761f19a176b082e43b53194adee4133d43918de40c6be",
+          "git_oid": "2139f84db3e8d792acdbd49fcf76e224fb6eefda"
+        },
+        "camera2.mp4": {
+          "path": "WipeBoard/WipeBoard_1_camera2.mp4",
+          "bytes": 1867704,
+          "sha256": "1429970c699bf70e0d50b53c5a2dff6b572a075b7c0c0ad31bdbff1acef8aedd",
+          "git_oid": "677b243297f8798bed3efee1a145bb60fa15afe6"
+        },
+        "camera3.mp4": {
+          "path": "WipeBoard/WipeBoard_1_camera3.mp4",
+          "bytes": 2524646,
+          "sha256": "398348c3620f6052c342d21787986c130d6dcd1bdfecaf4055893b82c1ca6afd",
+          "git_oid": "6b6fb5b07beeaaf1444fa7a3a335bace12c4348c"
+        },
+        "traj.csv": {
+          "path": "WipeBoard/WipeBoard_1_traj.csv",
+          "bytes": 53774,
+          "sha256": "60cf31d3f0025cceb89b54b4221a0517d4a06d7d54d541160d488b82635f06a8",
+          "git_oid": "dc4bf91402a123cf49c21b964c54e9fe81edfa01"
+        }
+      },
+      "bytes": 7189332,
+      "source_signature": "1d6dc59105df5874ce7278b816f57278aa236cb5a52002f1e52c4af8a1a2d8cc",
+      "split": "train",
+      "duplicate_group": "WipeBoard_1"
+    },
+    {
+      "demo_id": "Hammer_1",
+      "task": "Hammer",
+      "label": 5,
+      "number": 1,
+      "files": {
+        "camera1.mp4": {
+          "path": "Hammer/Hammer_1_camera1.mp4",
+          "bytes": 2615848,
+          "sha256": "6dfde68eec98de620290c1b6ca5fc6b7ed74929fd0f8d9151773ce5eea6777ec",
+          "git_oid": "a7d11c85ad6e46e3c7819bd744d3400900800556"
+        },
+        "camera2.mp4": {
+          "path": "Hammer/Hammer_1_camera2.mp4",
+          "bytes": 1676726,
+          "sha256": "58c9e9b7e9e6f30c7e2113179366a93f3d0f60851a9c3889ce38f0b0fe6fb6f9",
+          "git_oid": "21a94c20aeb08561d5e53eaad56580a9fb4d5210"
+        },
+        "camera3.mp4": {
+          "path": "Hammer/Hammer_1_camera3.mp4",
+          "bytes": 2621352,
+          "sha256": "59d5a53a57a9e56c7d08a095158caff8f67de602c33d2fd249d9645a068b49b4",
+          "git_oid": "309d09504daed3b43617eea621654972fa2648f8"
+        },
+        "traj.csv": {
+          "path": "Hammer/Hammer_1_traj.csv",
+          "bytes": 54168,
+          "sha256": "4cf03def4a7ece77916aa943d46961e39df5f23babb61a2d62e3d4e5cc29eee8",
+          "git_oid": "e336246e2cc06241bd3abb3e009df0b607c70b4f"
+        }
+      },
+      "bytes": 6968094,
+      "source_signature": "c2dc5d8b35ba07bb0a20c2916a7c11de1ac9a3f87438ab46e6a826b7c2a27c7e",
+      "split": "train",
+      "duplicate_group": "Hammer_1"
+    },
+    {
+      "demo_id": "Unzip_1",
+      "task": "Unzip",
+      "label": 6,
+      "number": 1,
+      "files": {
+        "camera1.mp4": {
+          "path": "Unzip/Unzip_1_camera1.mp4",
+          "bytes": 2814240,
+          "sha256": "1b20e3193ba26b2b59b21d66661c2f2756c2461467b144d99dcd249e416d2ff5",
+          "git_oid": "ecdae6dafb5ea9a832212d2c0cd236fa63bdce25"
+        },
+        "camera2.mp4": {
+          "path": "Unzip/Unzip_1_camera2.mp4",
+          "bytes": 2674795,
+          "sha256": "a758df04621351599f70d587a0142603c888f9d02847f0d013fb99b3b30573b6",
+          "git_oid": "287dcd78dcd1b1c25a9a738b21cd49986119eb88"
+        },
+        "camera3.mp4": {
+          "path": "Unzip/Unzip_1_camera3.mp4",
+          "bytes": 3885150,
+          "sha256": "b3d9752c33559317626eedaaa257b15d508d5ec9a19d385d9351256b4041e090",
+          "git_oid": "fb437d69a598d46eb82ce74ee040695f219f839a"
+        },
+        "traj.csv": {
+          "path": "Unzip/Unzip_1_traj.csv",
+          "bytes": 53599,
+          "sha256": "5716d62d63001913aaf7af92094a6769f827a7ef7adea83d4444b1666fc2a40e",
+          "git_oid": "3cecd60b1924c5e45fe927ef5689e5bcab450c80"
+        }
+      },
+      "bytes": 9427784,
+      "source_signature": "ef9c47ceebaf40c20230468530d1467004e47d5ee2691843982aa17d1a06bf5f",
+      "split": "train",
+      "duplicate_group": "Unzip_1"
+    },
+    {
+      "demo_id": "SqueezeToothpaste_2",
+      "task": "SqueezeToothpaste",
+      "label": 7,
+      "number": 2,
+      "files": {
+        "camera1.mp4": {
+          "path": "SqueezeToothpaste/SqueezeToothpaste_2_camera1.mp4",
+          "bytes": 2130491,
+          "sha256": "c1bac1e4ef75d0599eb821efa4bca9fb193d700935cb024452938dcd5572f72d",
+          "git_oid": "c0b5efcd4a5ca5b8a7fc4a4266b3d14110375653"
+        },
+        "camera2.mp4": {
+          "path": "SqueezeToothpaste/SqueezeToothpaste_2_camera2.mp4",
+          "bytes": 1994528,
+          "sha256": "2b1f5ae2e8ee9e1532cf81c8eb6373b609880976df685f3e65c2d64db7617a3b",
+          "git_oid": "eb008797f7f51544668abfb2737f1744654c212e"
+        },
+        "camera3.mp4": {
+          "path": "SqueezeToothpaste/SqueezeToothpaste_2_camera3.mp4",
+          "bytes": 3135691,
+          "sha256": "4fab5726f049afd8f7a86688683db5ea9e5775a6ec546bf37467bf76c6922462",
+          "git_oid": "64da4e4a56f49849acd64ec3b672203f04add089"
+        },
+        "traj.csv": {
+          "path": "SqueezeToothpaste/SqueezeToothpaste_2_traj.csv",
+          "bytes": 67133,
+          "sha256": "095ca29450240648a5e63ab8f4ededfe4ec0d414e4de46d37a43bc39f2bec8a3",
+          "git_oid": "5e3b851067fbc4d9400a7ff2bd45ab8f657f8067"
+        }
+      },
+      "bytes": 7327843,
+      "source_signature": "1cc76982d4ece2df3a47067d508ebc33b33829e2912990fe674beb2e6ba0482f",
+      "split": "train",
+      "duplicate_group": "SqueezeToothpaste_2"
+    }
+  ]
+}

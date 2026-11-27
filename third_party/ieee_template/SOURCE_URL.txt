@@ -1,0 +1,1 @@
+https://mirrors.ibiblio.org/CTAN/macros/latex/contrib/IEEEtran/IEEEtran.cls

@@ -1,0 +1,1577 @@
+{
+  "repo_id": "OpenDriveLab/FreeTacMan",
+  "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+  "demos": [
+    {
+      "demo_id": "UsbPlug_100",
+      "task": "UsbPlug",
+      "label": 0,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "e2d437e74b52ec66e8f26bc79d76bc3ffa85bcaba18d215c70e9c2023de39089",
+      "sources": {
+        "camera1.mp4": {
+          "path": "UsbPlug/UsbPlug_100_camera1.mp4",
+          "bytes": 1689836,
+          "sha256": "34868ddbd1a4301af5fe9393f5b89b63f1b31101e7fa7fab55d5b062e23503eb",
+          "git_oid": "593d671d4e39ae066badab3346973b82b4fde900"
+        },
+        "camera2.mp4": {
+          "path": "UsbPlug/UsbPlug_100_camera2.mp4",
+          "bytes": 1741470,
+          "sha256": "e616e37ca300d9e9bb71eb7856ad5ee6ef45eb444e6dd5b9c424fe4a5c9dc0d5",
+          "git_oid": "8c90cb7112d0c7dc63db80a8c0a9ec77db952110"
+        },
+        "camera3.mp4": {
+          "path": "UsbPlug/UsbPlug_100_camera3.mp4",
+          "bytes": 2670715,
+          "sha256": "b658c47c0e8da1af7c6284ca45fe864b563e0cf822596ac9b7e5165e78658658",
+          "git_oid": "281101c1d955f659a04f3f1ec12f46c5cd6bccfe"
+        },
+        "traj.csv": {
+          "path": "UsbPlug/UsbPlug_100_traj.csv",
+          "bytes": 54067,
+          "sha256": "8ea506217058d9f08603f02d83970e05afb09089d5d53d1922defd6ab2334b87",
+          "git_oid": "8339ff3004672b8b69aba03b2a0f1e7b116ab8e2"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 240,
+        "start_time": 1756119914.73356,
+        "end_time": 1756119924.750859,
+        "duration": 10.017298936843872,
+        "quaternion_norm_max_deviation": 2.220446049250313e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/UsbPlug_100.npz",
+      "cache_bytes": 4919780,
+      "cached": true
+    },
+    {
+      "demo_id": "UsbPlug_101",
+      "task": "UsbPlug",
+      "label": 0,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "183b18bce977d46b3a1a2503cc441ddf57687ab58af58c6c6f96b3c744444ab1",
+      "sources": {
+        "camera1.mp4": {
+          "path": "UsbPlug/UsbPlug_101_camera1.mp4",
+          "bytes": 1610356,
+          "sha256": "5aaab3263c9118cf740109f0be82d0617fd0a522a1d676499d486ffdbb7c0f56",
+          "git_oid": "1fe3cd443fb5ef9335eb60105ed3a08f26331d4e"
+        },
+        "camera2.mp4": {
+          "path": "UsbPlug/UsbPlug_101_camera2.mp4",
+          "bytes": 1653225,
+          "sha256": "c47c04c9729e4d9b258bfa1ed11828805c17231ef4da3087cc464b61eef96c5e",
+          "git_oid": "9b25696996bf938a9004c2ca4912f654f13085fa"
+        },
+        "camera3.mp4": {
+          "path": "UsbPlug/UsbPlug_101_camera3.mp4",
+          "bytes": 2647922,
+          "sha256": "176525ae1848948808535daa8060bc0758b177e5669940b37d5510f78c7c3fb5",
+          "git_oid": "4cb9336bca510c4371258afe586661648a811487"
+        },
+        "traj.csv": {
+          "path": "UsbPlug/UsbPlug_101_traj.csv",
+          "bytes": 54194,
+          "sha256": "e071df5dcdb9db148d9bb9e77b6434c9f3bc8b22fa534b171920b12bed59333a",
+          "git_oid": "68110e424acafd1c1793e449d66b852982fd63bf"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 240,
+        "start_time": 1756119932.229813,
+        "end_time": 1756119940.345254,
+        "duration": 8.115440845489502,
+        "quaternion_norm_max_deviation": 2.220446049250313e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/UsbPlug_101.npz",
+      "cache_bytes": 4911827,
+      "cached": true
+    },
+    {
+      "demo_id": "PullDrawer_4",
+      "task": "PullDrawer",
+      "label": 1,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "16b11616a329b21eb18b8aa33f6b15bbe4adc2d1634f284f5fc82d793439b962",
+      "sources": {
+        "camera1.mp4": {
+          "path": "PullDrawer/PullDrawer_4_camera1.mp4",
+          "bytes": 2953586,
+          "sha256": "f624b738a2b4c0d99ac4401e68595751921fc8fc0bf55a0ecc74bfacd31feea7",
+          "git_oid": "956b8cb5a21d5215c852c50d0af93e97766c3dd8"
+        },
+        "camera2.mp4": {
+          "path": "PullDrawer/PullDrawer_4_camera2.mp4",
+          "bytes": 1964972,
+          "sha256": "8589715e09e952ae9043be5b2e945528d322882149c192b467bddf7ce0e01e77",
+          "git_oid": "16a33b5cdad04acfc53b7400e2dff58255339005"
+        },
+        "camera3.mp4": {
+          "path": "PullDrawer/PullDrawer_4_camera3.mp4",
+          "bytes": 4145382,
+          "sha256": "3cc899cbee1a0b8fd33c84f90bce1ae6dca8ed0d838680e6efd93ecd24e9009f",
+          "git_oid": "8f246ea23204b7dfea067f0026c71ac08afc75ec"
+        },
+        "traj.csv": {
+          "path": "PullDrawer/PullDrawer_4_traj.csv",
+          "bytes": 67594,
+          "sha256": "8cd6ea2ea6b4b2ababef98897ddd5ec7da1dc4c656f10ff4e08e3b6059ae92ea",
+          "git_oid": "7139e859e3b7d49db9cd842b6bba5682459643b4"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 300,
+        "start_time": 1756434580.820561,
+        "end_time": 1756434591.832929,
+        "duration": 11.012367963790894,
+        "quaternion_norm_max_deviation": 2.220446049250313e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/PullDrawer_4.npz",
+      "cache_bytes": 5212751,
+      "cached": true
+    },
+    {
+      "demo_id": "PullDrawer_5",
+      "task": "PullDrawer",
+      "label": 1,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "503e68f8f374f696303c05eccb71080aca9d2b16ad2355ba6a40193b401060c7",
+      "sources": {
+        "camera1.mp4": {
+          "path": "PullDrawer/PullDrawer_5_camera1.mp4",
+          "bytes": 2959220,
+          "sha256": "29e3bce4d126a054a060c09e21142e3e33e708de2e691c632b8c95b96038a7d1",
+          "git_oid": "2789b436d778a8566f359044eb791e72b5d1e300"
+        },
+        "camera2.mp4": {
+          "path": "PullDrawer/PullDrawer_5_camera2.mp4",
+          "bytes": 1978659,
+          "sha256": "fb0a66c1bbcf900094baeddbd8705e56ef74498a7cd0a8004f1606fe4247d00f",
+          "git_oid": "85ac186872d6a1eb5fd19a22bdb5f562af884019"
+        },
+        "camera3.mp4": {
+          "path": "PullDrawer/PullDrawer_5_camera3.mp4",
+          "bytes": 4191335,
+          "sha256": "90fd8c7b76a331c77696c349d3f02eb3aab0d4f2d45bf2d4a8fa4075f10bc02a",
+          "git_oid": "c99d0ad97c3abcdf121ab6173e724724fc099e0a"
+        },
+        "traj.csv": {
+          "path": "PullDrawer/PullDrawer_5_traj.csv",
+          "bytes": 67632,
+          "sha256": "bbe66ad29a5f815e71d993e05fb7266ba619d0963a5676c2e72edc859c898be4",
+          "git_oid": "9cab09d4f0f70f86fc64f2e4375810e80a934ab1"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 300,
+        "start_time": 1756434603.063912,
+        "end_time": 1756434613.160342,
+        "duration": 10.09643006324768,
+        "quaternion_norm_max_deviation": 2.220446049250313e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/PullDrawer_5.npz",
+      "cache_bytes": 5216526,
+      "cached": true
+    },
+    {
+      "demo_id": "PourWater_10",
+      "task": "PourWater",
+      "label": 2,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "61fbd05bdd4353f720023bb9e2d4c5e6709addea755cf923120a96d4aef79fa9",
+      "sources": {
+        "camera1.mp4": {
+          "path": "PourWater/PourWater_10_camera1.mp4",
+          "bytes": 2484134,
+          "sha256": "d069c82fbe6b2bc90c40d04b48f24bb6f8ea2d506534a610f414b68a2def14ad",
+          "git_oid": "a43c8674a4e8870d32e35c43a3e04aed670a77ea"
+        },
+        "camera2.mp4": {
+          "path": "PourWater/PourWater_10_camera2.mp4",
+          "bytes": 2188777,
+          "sha256": "788269b396e1c1d4b74c91f039780c61abe888bf83aa902805f0f35488c09ddb",
+          "git_oid": "828fd74c05e0c47003e4a7f139d2bcbccb8581dc"
+        },
+        "camera3.mp4": {
+          "path": "PourWater/PourWater_10_camera3.mp4",
+          "bytes": 3695935,
+          "sha256": "0207f5da17764efd9a78edd873882f9fcc6983924e4cfe933d6d6cc056c167d2",
+          "git_oid": "1b17587ce32a2cb83757e06398ba772cad8192c6"
+        },
+        "traj.csv": {
+          "path": "PourWater/PourWater_10_traj.csv",
+          "bytes": 66366,
+          "sha256": "c3feb369ee78d749a28f7e6fcc8c5dde94690fb57c5c2ac1977db7a6bef96067",
+          "git_oid": "4f7b19a6f54e29fc2755a816a10c6fa1bee2cda5"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 300,
+        "start_time": 1756183870.819588,
+        "end_time": 1756183880.833532,
+        "duration": 10.013944149017334,
+        "repeated_timestamp_intervals": 1,
+        "quaternion_norm_max_deviation": 2.220446049250313e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/PourWater_10.npz",
+      "cache_bytes": 5028519,
+      "cached": false
+    },
+    {
+      "demo_id": "PourWater_20",
+      "task": "PourWater",
+      "label": 2,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "90ce14b9f0609f9823ed09445a4bb7d9e79923a5548a2c84316f2930ffe09c9e",
+      "sources": {
+        "camera1.mp4": {
+          "path": "PourWater/PourWater_20_camera1.mp4",
+          "bytes": 2400371,
+          "sha256": "ef02e2efaef7b9e770d2d5710681e62515903cff7affc9105a42f635ddeeadd3",
+          "git_oid": "d1930cb7d964ad8100748b1d8fce3cdc45968208"
+        },
+        "camera2.mp4": {
+          "path": "PourWater/PourWater_20_camera2.mp4",
+          "bytes": 2136498,
+          "sha256": "5a863116fc1c6a6a588e619a8fd2c04dd7a293dcab7ffc7816cc774d03fb7a87",
+          "git_oid": "43a7986f7e8d253a96cfceb7a6272209d9cca40f"
+        },
+        "camera3.mp4": {
+          "path": "PourWater/PourWater_20_camera3.mp4",
+          "bytes": 4032118,
+          "sha256": "41b688548f5a53b8af38075d0bcbe8a87596cfc24a8b1e266d666ebe4a558c1f",
+          "git_oid": "3971689eaec8be142f9c875e801e91afd60ae81e"
+        },
+        "traj.csv": {
+          "path": "PourWater/PourWater_20_traj.csv",
+          "bytes": 66935,
+          "sha256": "bf2c860e4d8e3956a2be666712579204920df5d45dc0c8887950e981e354cad9",
+          "git_oid": "bd01c4cb459b9083426c5ac4f21d91d0f79eb89c"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 300,
+        "start_time": 1756184888.998859,
+        "end_time": 1756184902.350274,
+        "duration": 13.351415157318115,
+        "quaternion_norm_max_deviation": 2.220446049250313e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/PourWater_20.npz",
+      "cache_bytes": 5013547,
+      "cached": true
+    },
+    {
+      "demo_id": "Stir_1",
+      "task": "Stir",
+      "label": 3,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "a905c0e855665690bca0f6da2c9e2d303b1c5e40706fc9d8d95b7770d90692bb",
+      "sources": {
+        "camera1.mp4": {
+          "path": "Stir/Stir_1_camera1.mp4",
+          "bytes": 2425343,
+          "sha256": "5850bff26832db4a720ede0a853c573d88440c4431999f2df05b17bc9b238aec",
+          "git_oid": "cbd924daa801b187a89665fec84be5262a1496b4"
+        },
+        "camera2.mp4": {
+          "path": "Stir/Stir_1_camera2.mp4",
+          "bytes": 2447013,
+          "sha256": "c312732433a43ec706fa190b1e9254b7ac53323df7a8ef3c014f69608e0877e3",
+          "git_oid": "e482aa6faf302bbeeb8d403283ed4c247b4d7000"
+        },
+        "camera3.mp4": {
+          "path": "Stir/Stir_1_camera3.mp4",
+          "bytes": 2657815,
+          "sha256": "1717987283d2d75abd257533c48a864675d0b6ee44fd961bb93063a8b11fb606",
+          "git_oid": "3aef502f3e7c36ccc44bdf604d3bf4de18680033"
+        },
+        "traj.csv": {
+          "path": "Stir/Stir_1_traj.csv",
+          "bytes": 54026,
+          "sha256": "547319c8e3686f05931513e6a7dcc7fa2a8907b9bbf6b181465bc3086eea43b4",
+          "git_oid": "e7b18b8c7d0708f3be9c9832f320e7d89e19b127"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 240,
+        "start_time": 1756461714.872331,
+        "end_time": 1756461722.967793,
+        "duration": 8.095462083816528,
+        "quaternion_norm_max_deviation": 3.3306690738754696e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/Stir_1.npz",
+      "cache_bytes": 5251362,
+      "cached": true
+    },
+    {
+      "demo_id": "Stir_5",
+      "task": "Stir",
+      "label": 3,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "fecd77ced5bae787f4a03f6ea5aea1a20e91aaba7e9add3580b716f65927d5cd",
+      "sources": {
+        "camera1.mp4": {
+          "path": "Stir/Stir_5_camera1.mp4",
+          "bytes": 2592765,
+          "sha256": "04274469eff3c0dfc6d3b022d6c3d3cf5384ead2eba1e4fed0c2499ff591336e",
+          "git_oid": "423f87d402eb90adf86a5e1be454ccdb00718eb4"
+        },
+        "camera2.mp4": {
+          "path": "Stir/Stir_5_camera2.mp4",
+          "bytes": 2595823,
+          "sha256": "3588bab16379411648c836299d3f0efd2e553b352963df6558daf1ced45810eb",
+          "git_oid": "fc996fef88fbd070b66f1262382a3fae8584ec31"
+        },
+        "camera3.mp4": {
+          "path": "Stir/Stir_5_camera3.mp4",
+          "bytes": 2831175,
+          "sha256": "f8a5e632e223f7675c559d48047a6f3b3e3eeabd7a1069cd365c364da3dbaba8",
+          "git_oid": "c582ac8a2570e1dfd6e9b2f618abc09775cd7f5a"
+        },
+        "traj.csv": {
+          "path": "Stir/Stir_5_traj.csv",
+          "bytes": 54182,
+          "sha256": "d56dc2e9dfe654684c1ecb127afb4c17c8bb468dd402a010fc4aa54859297d76",
+          "git_oid": "e800a71df1875a60b8faf8841d22fbd1e6634cb0"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 240,
+        "start_time": 1756461807.349681,
+        "end_time": 1756461815.336974,
+        "duration": 7.987293004989624,
+        "quaternion_norm_max_deviation": 3.3306690738754696e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/Stir_5.npz",
+      "cache_bytes": 5243292,
+      "cached": true
+    },
+    {
+      "demo_id": "WipeBoard_1",
+      "task": "WipeBoard",
+      "label": 4,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "1d6dc59105df5874ce7278b816f57278aa236cb5a52002f1e52c4af8a1a2d8cc",
+      "sources": {
+        "camera1.mp4": {
+          "path": "WipeBoard/WipeBoard_1_camera1.mp4",
+          "bytes": 2743208,
+          "sha256": "4885c41b5a178cf5f03761f19a176b082e43b53194adee4133d43918de40c6be",
+          "git_oid": "2139f84db3e8d792acdbd49fcf76e224fb6eefda"
+        },
+        "camera2.mp4": {
+          "path": "WipeBoard/WipeBoard_1_camera2.mp4",
+          "bytes": 1867704,
+          "sha256": "1429970c699bf70e0d50b53c5a2dff6b572a075b7c0c0ad31bdbff1acef8aedd",
+          "git_oid": "677b243297f8798bed3efee1a145bb60fa15afe6"
+        },
+        "camera3.mp4": {
+          "path": "WipeBoard/WipeBoard_1_camera3.mp4",
+          "bytes": 2524646,
+          "sha256": "398348c3620f6052c342d21787986c130d6dcd1bdfecaf4055893b82c1ca6afd",
+          "git_oid": "6b6fb5b07beeaaf1444fa7a3a335bace12c4348c"
+        },
+        "traj.csv": {
+          "path": "WipeBoard/WipeBoard_1_traj.csv",
+          "bytes": 53774,
+          "sha256": "60cf31d3f0025cceb89b54b4221a0517d4a06d7d54d541160d488b82635f06a8",
+          "git_oid": "dc4bf91402a123cf49c21b964c54e9fe81edfa01"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 240,
+        "start_time": 1756088308.787287,
+        "end_time": 1756088317.087922,
+        "duration": 8.30063509941101,
+        "repeated_timestamp_intervals": 1,
+        "quaternion_norm_max_deviation": 2.220446049250313e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/WipeBoard_1.npz",
+      "cache_bytes": 5481745,
+      "cached": false
+    },
+    {
+      "demo_id": "WipeBoard_3",
+      "task": "WipeBoard",
+      "label": 4,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "5a536d898ee154819ee71046771035ff76fbd8d005c0ce7cabbe8f8a05294bb6",
+      "sources": {
+        "camera1.mp4": {
+          "path": "WipeBoard/WipeBoard_3_camera1.mp4",
+          "bytes": 2476031,
+          "sha256": "674500bbaeef981e26ad80c448ef8e23928265e2068ee76b556e232ab4f272fe",
+          "git_oid": "b3268141e7e68119fee84b1f35e940feaa3d7d34"
+        },
+        "camera2.mp4": {
+          "path": "WipeBoard/WipeBoard_3_camera2.mp4",
+          "bytes": 1810505,
+          "sha256": "636505201aeb5e04216d6072b0c0a8730bffb7bea3e20b713888fb36f41c53ad",
+          "git_oid": "f8847d370144125dda3eec89de16df2c78b9420f"
+        },
+        "camera3.mp4": {
+          "path": "WipeBoard/WipeBoard_3_camera3.mp4",
+          "bytes": 2441219,
+          "sha256": "c8b99f16a1ead1b998a0b00d8a66123f9012a2db0f29d08f66fedea7b8807d45",
+          "git_oid": "0ebca0154b729991d0256e0ec733b5b782b8c7ee"
+        },
+        "traj.csv": {
+          "path": "WipeBoard/WipeBoard_3_traj.csv",
+          "bytes": 53735,
+          "sha256": "e3fa642a1ef221239daa355a6c1218cb9072106e0b4ca7bf5eb134a7639be061",
+          "git_oid": "ed17055797a527ef7b883e9cfb4f6876f91e99f5"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 240,
+        "start_time": 1756088470.619802,
+        "end_time": 1756088478.592473,
+        "duration": 7.972671031951904,
+        "quaternion_norm_max_deviation": 2.220446049250313e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/WipeBoard_3.npz",
+      "cache_bytes": 5376114,
+      "cached": true
+    },
+    {
+      "demo_id": "Hammer_1",
+      "task": "Hammer",
+      "label": 5,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "c2dc5d8b35ba07bb0a20c2916a7c11de1ac9a3f87438ab46e6a826b7c2a27c7e",
+      "sources": {
+        "camera1.mp4": {
+          "path": "Hammer/Hammer_1_camera1.mp4",
+          "bytes": 2615848,
+          "sha256": "6dfde68eec98de620290c1b6ca5fc6b7ed74929fd0f8d9151773ce5eea6777ec",
+          "git_oid": "a7d11c85ad6e46e3c7819bd744d3400900800556"
+        },
+        "camera2.mp4": {
+          "path": "Hammer/Hammer_1_camera2.mp4",
+          "bytes": 1676726,
+          "sha256": "58c9e9b7e9e6f30c7e2113179366a93f3d0f60851a9c3889ce38f0b0fe6fb6f9",
+          "git_oid": "21a94c20aeb08561d5e53eaad56580a9fb4d5210"
+        },
+        "camera3.mp4": {
+          "path": "Hammer/Hammer_1_camera3.mp4",
+          "bytes": 2621352,
+          "sha256": "59d5a53a57a9e56c7d08a095158caff8f67de602c33d2fd249d9645a068b49b4",
+          "git_oid": "309d09504daed3b43617eea621654972fa2648f8"
+        },
+        "traj.csv": {
+          "path": "Hammer/Hammer_1_traj.csv",
+          "bytes": 54168,
+          "sha256": "4cf03def4a7ece77916aa943d46961e39df5f23babb61a2d62e3d4e5cc29eee8",
+          "git_oid": "e336246e2cc06241bd3abb3e009df0b607c70b4f"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 240,
+        "start_time": 1756440745.885313,
+        "end_time": 1756440755.692209,
+        "duration": 9.806895971298218,
+        "quaternion_norm_max_deviation": 2.220446049250313e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/Hammer_1.npz",
+      "cache_bytes": 4935195,
+      "cached": true
+    },
+    {
+      "demo_id": "Hammer_2",
+      "task": "Hammer",
+      "label": 5,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "7141f2fb41009973ad74e1cf4e081e2d7c653da0d10fb5124f823997970d9a7c",
+      "sources": {
+        "camera1.mp4": {
+          "path": "Hammer/Hammer_2_camera1.mp4",
+          "bytes": 2626775,
+          "sha256": "04b07be0139a9ca8c99dd23409c8727719f302c09c7f72449844a2f297a5c350",
+          "git_oid": "c1ff0679f150c4237f83b51341ff57226c0b1644"
+        },
+        "camera2.mp4": {
+          "path": "Hammer/Hammer_2_camera2.mp4",
+          "bytes": 1700317,
+          "sha256": "9b583eb6f034c6978fab6a2fa0111949bae8645aea4b860f6d587d080c081fb1",
+          "git_oid": "7d02aeeba44ecfe0a1f642066c22c5af3f537635"
+        },
+        "camera3.mp4": {
+          "path": "Hammer/Hammer_2_camera3.mp4",
+          "bytes": 2611535,
+          "sha256": "b9b36d483449b10fa3f9e80732135b40c274e9ba4b793d9483f75dac3beceea5",
+          "git_oid": "0a154f64a186a167a67c38ba8175bd27bad8817f"
+        },
+        "traj.csv": {
+          "path": "Hammer/Hammer_2_traj.csv",
+          "bytes": 53982,
+          "sha256": "52e72b211c1ec9411537fa1cda2f00d9033004ff942b84f8855af30ef9b0f143",
+          "git_oid": "4637d0a230b134e081ea4817842161366387f0ef"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 240,
+        "start_time": 1756440769.959446,
+        "end_time": 1756440778.422848,
+        "duration": 8.463402032852173,
+        "quaternion_norm_max_deviation": 2.220446049250313e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/Hammer_2.npz",
+      "cache_bytes": 4952214,
+      "cached": true
+    },
+    {
+      "demo_id": "Unzip_1",
+      "task": "Unzip",
+      "label": 6,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "ef9c47ceebaf40c20230468530d1467004e47d5ee2691843982aa17d1a06bf5f",
+      "sources": {
+        "camera1.mp4": {
+          "path": "Unzip/Unzip_1_camera1.mp4",
+          "bytes": 2814240,
+          "sha256": "1b20e3193ba26b2b59b21d66661c2f2756c2461467b144d99dcd249e416d2ff5",
+          "git_oid": "ecdae6dafb5ea9a832212d2c0cd236fa63bdce25"
+        },
+        "camera2.mp4": {
+          "path": "Unzip/Unzip_1_camera2.mp4",
+          "bytes": 2674795,
+          "sha256": "a758df04621351599f70d587a0142603c888f9d02847f0d013fb99b3b30573b6",
+          "git_oid": "287dcd78dcd1b1c25a9a738b21cd49986119eb88"
+        },
+        "camera3.mp4": {
+          "path": "Unzip/Unzip_1_camera3.mp4",
+          "bytes": 3885150,
+          "sha256": "b3d9752c33559317626eedaaa257b15d508d5ec9a19d385d9351256b4041e090",
+          "git_oid": "fb437d69a598d46eb82ce74ee040695f219f839a"
+        },
+        "traj.csv": {
+          "path": "Unzip/Unzip_1_traj.csv",
+          "bytes": 53599,
+          "sha256": "5716d62d63001913aaf7af92094a6769f827a7ef7adea83d4444b1666fc2a40e",
+          "git_oid": "3cecd60b1924c5e45fe927ef5689e5bcab450c80"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 240,
+        "start_time": 1756523303.39849,
+        "end_time": 1756523313.452947,
+        "duration": 10.054456949234009,
+        "quaternion_norm_max_deviation": 2.220446049250313e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/Unzip_1.npz",
+      "cache_bytes": 5501903,
+      "cached": true
+    },
+    {
+      "demo_id": "Unzip_4",
+      "task": "Unzip",
+      "label": 6,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "ac44b701290661dabec6e9cd36acab0629e9ce87ff10f7896a817120a6207265",
+      "sources": {
+        "camera1.mp4": {
+          "path": "Unzip/Unzip_4_camera1.mp4",
+          "bytes": 2734543,
+          "sha256": "168ce09013c7e80e05f0c13751e23f9949ebae73ad474b27e63bf9434c5cf538",
+          "git_oid": "ba277051181636c7110f3541de14af09c6527a6f"
+        },
+        "camera2.mp4": {
+          "path": "Unzip/Unzip_4_camera2.mp4",
+          "bytes": 2268481,
+          "sha256": "d8a7c8200d3fba9fb36b1c44681d66178928642bc64f4e7610d54b7975cece75",
+          "git_oid": "4e52f09658c8918530bb80eac46693276b7564ed"
+        },
+        "camera3.mp4": {
+          "path": "Unzip/Unzip_4_camera3.mp4",
+          "bytes": 3718825,
+          "sha256": "68b055da4676d15313662be84fdd3eb608e46797657479f9cc5fdabea6d5bfa0",
+          "git_oid": "896773fae92638107b2c9ebe8f6c75c0a0787ca5"
+        },
+        "traj.csv": {
+          "path": "Unzip/Unzip_4_traj.csv",
+          "bytes": 53529,
+          "sha256": "5bca24a9fb2343a6f63b4bf4cca662a2884b6b62bf7e4ce1bf6c884395e1b8bd",
+          "git_oid": "c451dca4e7db05e27b16ef432e69b36564f24253"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 240,
+        "start_time": 1756523489.391995,
+        "end_time": 1756523497.439154,
+        "duration": 8.04715895652771,
+        "quaternion_norm_max_deviation": 2.220446049250313e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 240,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 8.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/Unzip_4.npz",
+      "cache_bytes": 5550854,
+      "cached": true
+    },
+    {
+      "demo_id": "SqueezeToothpaste_2",
+      "task": "SqueezeToothpaste",
+      "label": 7,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "1cc76982d4ece2df3a47067d508ebc33b33829e2912990fe674beb2e6ba0482f",
+      "sources": {
+        "camera1.mp4": {
+          "path": "SqueezeToothpaste/SqueezeToothpaste_2_camera1.mp4",
+          "bytes": 2130491,
+          "sha256": "c1bac1e4ef75d0599eb821efa4bca9fb193d700935cb024452938dcd5572f72d",
+          "git_oid": "c0b5efcd4a5ca5b8a7fc4a4266b3d14110375653"
+        },
+        "camera2.mp4": {
+          "path": "SqueezeToothpaste/SqueezeToothpaste_2_camera2.mp4",
+          "bytes": 1994528,
+          "sha256": "2b1f5ae2e8ee9e1532cf81c8eb6373b609880976df685f3e65c2d64db7617a3b",
+          "git_oid": "eb008797f7f51544668abfb2737f1744654c212e"
+        },
+        "camera3.mp4": {
+          "path": "SqueezeToothpaste/SqueezeToothpaste_2_camera3.mp4",
+          "bytes": 3135691,
+          "sha256": "4fab5726f049afd8f7a86688683db5ea9e5775a6ec546bf37467bf76c6922462",
+          "git_oid": "64da4e4a56f49849acd64ec3b672203f04add089"
+        },
+        "traj.csv": {
+          "path": "SqueezeToothpaste/SqueezeToothpaste_2_traj.csv",
+          "bytes": 67133,
+          "sha256": "095ca29450240648a5e63ab8f4ededfe4ec0d414e4de46d37a43bc39f2bec8a3",
+          "git_oid": "5e3b851067fbc4d9400a7ff2bd45ab8f657f8067"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 300,
+        "start_time": 1756107593.464114,
+        "end_time": 1756107603.51538,
+        "duration": 10.051265954971313,
+        "quaternion_norm_max_deviation": 2.220446049250313e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/SqueezeToothpaste_2.npz",
+      "cache_bytes": 4936417,
+      "cached": true
+    },
+    {
+      "demo_id": "SqueezeToothpaste_3",
+      "task": "SqueezeToothpaste",
+      "label": 7,
+      "split": "train",
+      "repo_id": "OpenDriveLab/FreeTacMan",
+      "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+      "source_signature": "564bdefc3b4d9b2ebd0bcc8794bcfe8591461cfd1f078eb431d033ffa813f66a",
+      "sources": {
+        "camera1.mp4": {
+          "path": "SqueezeToothpaste/SqueezeToothpaste_3_camera1.mp4",
+          "bytes": 2031567,
+          "sha256": "590b1c8c5df3c483b71e61a347a5dcc05f398e06c6d051580a13987bd6d0cf99",
+          "git_oid": "9007e2dcb75500efef2249e93df85a76bba6f809"
+        },
+        "camera2.mp4": {
+          "path": "SqueezeToothpaste/SqueezeToothpaste_3_camera2.mp4",
+          "bytes": 1999775,
+          "sha256": "86fa04054b6c627c473cfbbac125dabd0d2cb17757154587f9c5eab92e8ea4c6",
+          "git_oid": "d52c9ea04cb7e6fdb0d404dcb876747ece8e3b01"
+        },
+        "camera3.mp4": {
+          "path": "SqueezeToothpaste/SqueezeToothpaste_3_camera3.mp4",
+          "bytes": 2979411,
+          "sha256": "6acfec0fb15df7beaa9b726607afed4ab00ff4bc673b5d0aacb2e63ba1a0cea4",
+          "git_oid": "ca24ccfee67179b32276435df998db60a0f58493"
+        },
+        "traj.csv": {
+          "path": "SqueezeToothpaste/SqueezeToothpaste_3_traj.csv",
+          "bytes": 67354,
+          "sha256": "1bde726943a0ded04a97dc4093d2046079b6949eee7c0bb5a8b41cda7b2ff91a",
+          "git_oid": "d8b8cb1560df1dd24bc0a10612761f509fe354f5"
+        }
+      },
+      "camera_order": [
+        "camera3.mp4",
+        "camera1.mp4",
+        "camera2.mp4"
+      ],
+      "camera_roles": [
+        "wrist_scene_rgb",
+        "optical_tactile_1",
+        "optical_tactile_2"
+      ],
+      "sample_count": 16,
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "sampling": "Independent equally spaced ordered source-frame/row indices by normalized progress; not absolute timestamp synchronization",
+      "state_definition": [
+        "TCP_pos_x - initial",
+        "TCP_pos_y - initial",
+        "TCP_pos_z - initial",
+        "rotvec(R_initial.inverse * R_current)_x radians",
+        "rotvec(R_initial.inverse * R_current)_y radians",
+        "rotvec(R_initial.inverse * R_current)_z radians",
+        "gripper_distance - initial"
+      ],
+      "position_gripper_units": "Unmodified native CSV units; no undocumented unit conversion",
+      "trajectory": {
+        "rows": 300,
+        "start_time": 1756107652.425679,
+        "end_time": 1756107665.62751,
+        "duration": 13.201831102371216,
+        "quaternion_norm_max_deviation": 3.3306690738754696e-16
+      },
+      "videos": {
+        "camera3.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        },
+        "camera1.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        },
+        "camera2.mp4": {
+          "frame_count": 300,
+          "width": 640,
+          "height": 480,
+          "fps": "30/1",
+          "duration": 10.0,
+          "start_time": 0.0
+        }
+      },
+      "cache_path": "data/samples/SqueezeToothpaste_3.npz",
+      "cache_bytes": 4933677,
+      "cached": true
+    }
+  ],
+  "complete": true
+}

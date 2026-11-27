@@ -1,0 +1,455 @@
+{
+  "repo_id": "OpenDriveLab/FreeTacMan",
+  "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+  "files": [
+    {
+      "path": "Hammer/Hammer_1_camera1.mp4",
+      "bytes": 2615848,
+      "sha256": "6dfde68eec98de620290c1b6ca5fc6b7ed74929fd0f8d9151773ce5eea6777ec",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Hammer/Hammer_1_camera2.mp4",
+      "bytes": 1676726,
+      "sha256": "58c9e9b7e9e6f30c7e2113179366a93f3d0f60851a9c3889ce38f0b0fe6fb6f9",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Hammer/Hammer_1_camera3.mp4",
+      "bytes": 2621352,
+      "sha256": "59d5a53a57a9e56c7d08a095158caff8f67de602c33d2fd249d9645a068b49b4",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Hammer/Hammer_1_traj.csv",
+      "bytes": 54168,
+      "sha256": "4cf03def4a7ece77916aa943d46961e39df5f23babb61a2d62e3d4e5cc29eee8",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Hammer/Hammer_2_camera1.mp4",
+      "bytes": 2626775,
+      "sha256": "04b07be0139a9ca8c99dd23409c8727719f302c09c7f72449844a2f297a5c350",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Hammer/Hammer_2_camera2.mp4",
+      "bytes": 1700317,
+      "sha256": "9b583eb6f034c6978fab6a2fa0111949bae8645aea4b860f6d587d080c081fb1",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Hammer/Hammer_2_camera3.mp4",
+      "bytes": 2611535,
+      "sha256": "b9b36d483449b10fa3f9e80732135b40c274e9ba4b793d9483f75dac3beceea5",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Hammer/Hammer_2_traj.csv",
+      "bytes": 53982,
+      "sha256": "52e72b211c1ec9411537fa1cda2f00d9033004ff942b84f8855af30ef9b0f143",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PourWater/PourWater_10_camera1.mp4",
+      "bytes": 2484134,
+      "sha256": "d069c82fbe6b2bc90c40d04b48f24bb6f8ea2d506534a610f414b68a2def14ad",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PourWater/PourWater_10_camera2.mp4",
+      "bytes": 2188777,
+      "sha256": "788269b396e1c1d4b74c91f039780c61abe888bf83aa902805f0f35488c09ddb",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PourWater/PourWater_10_camera3.mp4",
+      "bytes": 3695935,
+      "sha256": "0207f5da17764efd9a78edd873882f9fcc6983924e4cfe933d6d6cc056c167d2",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PourWater/PourWater_10_traj.csv",
+      "bytes": 66366,
+      "sha256": "c3feb369ee78d749a28f7e6fcc8c5dde94690fb57c5c2ac1977db7a6bef96067",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PourWater/PourWater_20_camera1.mp4",
+      "bytes": 2400371,
+      "sha256": "ef02e2efaef7b9e770d2d5710681e62515903cff7affc9105a42f635ddeeadd3",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PourWater/PourWater_20_camera2.mp4",
+      "bytes": 2136498,
+      "sha256": "5a863116fc1c6a6a588e619a8fd2c04dd7a293dcab7ffc7816cc774d03fb7a87",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PourWater/PourWater_20_camera3.mp4",
+      "bytes": 4032118,
+      "sha256": "41b688548f5a53b8af38075d0bcbe8a87596cfc24a8b1e266d666ebe4a558c1f",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PourWater/PourWater_20_traj.csv",
+      "bytes": 66935,
+      "sha256": "bf2c860e4d8e3956a2be666712579204920df5d45dc0c8887950e981e354cad9",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PullDrawer/PullDrawer_4_camera1.mp4",
+      "bytes": 2953586,
+      "sha256": "f624b738a2b4c0d99ac4401e68595751921fc8fc0bf55a0ecc74bfacd31feea7",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PullDrawer/PullDrawer_4_camera2.mp4",
+      "bytes": 1964972,
+      "sha256": "8589715e09e952ae9043be5b2e945528d322882149c192b467bddf7ce0e01e77",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PullDrawer/PullDrawer_4_camera3.mp4",
+      "bytes": 4145382,
+      "sha256": "3cc899cbee1a0b8fd33c84f90bce1ae6dca8ed0d838680e6efd93ecd24e9009f",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PullDrawer/PullDrawer_4_traj.csv",
+      "bytes": 67594,
+      "sha256": "8cd6ea2ea6b4b2ababef98897ddd5ec7da1dc4c656f10ff4e08e3b6059ae92ea",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PullDrawer/PullDrawer_5_camera1.mp4",
+      "bytes": 2959220,
+      "sha256": "29e3bce4d126a054a060c09e21142e3e33e708de2e691c632b8c95b96038a7d1",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PullDrawer/PullDrawer_5_camera2.mp4",
+      "bytes": 1978659,
+      "sha256": "fb0a66c1bbcf900094baeddbd8705e56ef74498a7cd0a8004f1606fe4247d00f",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PullDrawer/PullDrawer_5_camera3.mp4",
+      "bytes": 4191335,
+      "sha256": "90fd8c7b76a331c77696c349d3f02eb3aab0d4f2d45bf2d4a8fa4075f10bc02a",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "PullDrawer/PullDrawer_5_traj.csv",
+      "bytes": 67632,
+      "sha256": "bbe66ad29a5f815e71d993e05fb7266ba619d0963a5676c2e72edc859c898be4",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "SqueezeToothpaste/SqueezeToothpaste_2_camera1.mp4",
+      "bytes": 2130491,
+      "sha256": "c1bac1e4ef75d0599eb821efa4bca9fb193d700935cb024452938dcd5572f72d",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "SqueezeToothpaste/SqueezeToothpaste_2_camera2.mp4",
+      "bytes": 1994528,
+      "sha256": "2b1f5ae2e8ee9e1532cf81c8eb6373b609880976df685f3e65c2d64db7617a3b",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "SqueezeToothpaste/SqueezeToothpaste_2_camera3.mp4",
+      "bytes": 3135691,
+      "sha256": "4fab5726f049afd8f7a86688683db5ea9e5775a6ec546bf37467bf76c6922462",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "SqueezeToothpaste/SqueezeToothpaste_2_traj.csv",
+      "bytes": 67133,
+      "sha256": "095ca29450240648a5e63ab8f4ededfe4ec0d414e4de46d37a43bc39f2bec8a3",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "SqueezeToothpaste/SqueezeToothpaste_3_camera1.mp4",
+      "bytes": 2031567,
+      "sha256": "590b1c8c5df3c483b71e61a347a5dcc05f398e06c6d051580a13987bd6d0cf99",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "SqueezeToothpaste/SqueezeToothpaste_3_camera2.mp4",
+      "bytes": 1999775,
+      "sha256": "86fa04054b6c627c473cfbbac125dabd0d2cb17757154587f9c5eab92e8ea4c6",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "SqueezeToothpaste/SqueezeToothpaste_3_camera3.mp4",
+      "bytes": 2979411,
+      "sha256": "6acfec0fb15df7beaa9b726607afed4ab00ff4bc673b5d0aacb2e63ba1a0cea4",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "SqueezeToothpaste/SqueezeToothpaste_3_traj.csv",
+      "bytes": 67354,
+      "sha256": "1bde726943a0ded04a97dc4093d2046079b6949eee7c0bb5a8b41cda7b2ff91a",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Stir/Stir_1_camera1.mp4",
+      "bytes": 2425343,
+      "sha256": "5850bff26832db4a720ede0a853c573d88440c4431999f2df05b17bc9b238aec",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Stir/Stir_1_camera2.mp4",
+      "bytes": 2447013,
+      "sha256": "c312732433a43ec706fa190b1e9254b7ac53323df7a8ef3c014f69608e0877e3",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Stir/Stir_1_camera3.mp4",
+      "bytes": 2657815,
+      "sha256": "1717987283d2d75abd257533c48a864675d0b6ee44fd961bb93063a8b11fb606",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Stir/Stir_1_traj.csv",
+      "bytes": 54026,
+      "sha256": "547319c8e3686f05931513e6a7dcc7fa2a8907b9bbf6b181465bc3086eea43b4",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Stir/Stir_5_camera1.mp4",
+      "bytes": 2592765,
+      "sha256": "04274469eff3c0dfc6d3b022d6c3d3cf5384ead2eba1e4fed0c2499ff591336e",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Stir/Stir_5_camera2.mp4",
+      "bytes": 2595823,
+      "sha256": "3588bab16379411648c836299d3f0efd2e553b352963df6558daf1ced45810eb",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Stir/Stir_5_camera3.mp4",
+      "bytes": 2831175,
+      "sha256": "f8a5e632e223f7675c559d48047a6f3b3e3eeabd7a1069cd365c364da3dbaba8",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Stir/Stir_5_traj.csv",
+      "bytes": 54182,
+      "sha256": "d56dc2e9dfe654684c1ecb127afb4c17c8bb468dd402a010fc4aa54859297d76",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Unzip/Unzip_1_camera1.mp4",
+      "bytes": 2814240,
+      "sha256": "1b20e3193ba26b2b59b21d66661c2f2756c2461467b144d99dcd249e416d2ff5",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Unzip/Unzip_1_camera2.mp4",
+      "bytes": 2674795,
+      "sha256": "a758df04621351599f70d587a0142603c888f9d02847f0d013fb99b3b30573b6",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Unzip/Unzip_1_camera3.mp4",
+      "bytes": 3885150,
+      "sha256": "b3d9752c33559317626eedaaa257b15d508d5ec9a19d385d9351256b4041e090",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Unzip/Unzip_1_traj.csv",
+      "bytes": 53599,
+      "sha256": "5716d62d63001913aaf7af92094a6769f827a7ef7adea83d4444b1666fc2a40e",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Unzip/Unzip_4_camera1.mp4",
+      "bytes": 2734543,
+      "sha256": "168ce09013c7e80e05f0c13751e23f9949ebae73ad474b27e63bf9434c5cf538",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Unzip/Unzip_4_camera2.mp4",
+      "bytes": 2268481,
+      "sha256": "d8a7c8200d3fba9fb36b1c44681d66178928642bc64f4e7610d54b7975cece75",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Unzip/Unzip_4_camera3.mp4",
+      "bytes": 3718825,
+      "sha256": "68b055da4676d15313662be84fdd3eb608e46797657479f9cc5fdabea6d5bfa0",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "Unzip/Unzip_4_traj.csv",
+      "bytes": 53529,
+      "sha256": "5bca24a9fb2343a6f63b4bf4cca662a2884b6b62bf7e4ce1bf6c884395e1b8bd",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "UsbPlug/UsbPlug_100_camera1.mp4",
+      "bytes": 1689836,
+      "sha256": "34868ddbd1a4301af5fe9393f5b89b63f1b31101e7fa7fab55d5b062e23503eb",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "UsbPlug/UsbPlug_100_camera2.mp4",
+      "bytes": 1741470,
+      "sha256": "e616e37ca300d9e9bb71eb7856ad5ee6ef45eb444e6dd5b9c424fe4a5c9dc0d5",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "UsbPlug/UsbPlug_100_camera3.mp4",
+      "bytes": 2670715,
+      "sha256": "b658c47c0e8da1af7c6284ca45fe864b563e0cf822596ac9b7e5165e78658658",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "UsbPlug/UsbPlug_100_traj.csv",
+      "bytes": 54067,
+      "sha256": "8ea506217058d9f08603f02d83970e05afb09089d5d53d1922defd6ab2334b87",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "UsbPlug/UsbPlug_101_camera1.mp4",
+      "bytes": 1610356,
+      "sha256": "5aaab3263c9118cf740109f0be82d0617fd0a522a1d676499d486ffdbb7c0f56",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "UsbPlug/UsbPlug_101_camera2.mp4",
+      "bytes": 1653225,
+      "sha256": "c47c04c9729e4d9b258bfa1ed11828805c17231ef4da3087cc464b61eef96c5e",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "UsbPlug/UsbPlug_101_camera3.mp4",
+      "bytes": 2647922,
+      "sha256": "176525ae1848948808535daa8060bc0758b177e5669940b37d5510f78c7c3fb5",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "UsbPlug/UsbPlug_101_traj.csv",
+      "bytes": 54194,
+      "sha256": "e071df5dcdb9db148d9bb9e77b6434c9f3bc8b22fa534b171920b12bed59333a",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "WipeBoard/WipeBoard_1_camera1.mp4",
+      "bytes": 2743208,
+      "sha256": "4885c41b5a178cf5f03761f19a176b082e43b53194adee4133d43918de40c6be",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "WipeBoard/WipeBoard_1_camera2.mp4",
+      "bytes": 1867704,
+      "sha256": "1429970c699bf70e0d50b53c5a2dff6b572a075b7c0c0ad31bdbff1acef8aedd",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "WipeBoard/WipeBoard_1_camera3.mp4",
+      "bytes": 2524646,
+      "sha256": "398348c3620f6052c342d21787986c130d6dcd1bdfecaf4055893b82c1ca6afd",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "WipeBoard/WipeBoard_1_traj.csv",
+      "bytes": 53774,
+      "sha256": "60cf31d3f0025cceb89b54b4221a0517d4a06d7d54d541160d488b82635f06a8",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "WipeBoard/WipeBoard_3_camera1.mp4",
+      "bytes": 2476031,
+      "sha256": "674500bbaeef981e26ad80c448ef8e23928265e2068ee76b556e232ab4f272fe",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "WipeBoard/WipeBoard_3_camera2.mp4",
+      "bytes": 1810505,
+      "sha256": "636505201aeb5e04216d6072b0c0a8730bffb7bea3e20b713888fb36f41c53ad",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "WipeBoard/WipeBoard_3_camera3.mp4",
+      "bytes": 2441219,
+      "sha256": "c8b99f16a1ead1b998a0b00d8a66123f9012a2db0f29d08f66fedea7b8807d45",
+      "verified": true,
+      "cached": false
+    },
+    {
+      "path": "WipeBoard/WipeBoard_3_traj.csv",
+      "bytes": 53735,
+      "sha256": "e3fa642a1ef221239daa355a6c1218cb9072106e0b4ca7bf5eb134a7639be061",
+      "verified": true,
+      "cached": false
+    }
+  ],
+  "complete": true
+}

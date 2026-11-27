@@ -1,0 +1,43 @@
+{
+  "source_repo": "OpenDriveLab/FreeTacMan",
+  "revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+  "camera_order": [
+    "camera3",
+    "camera1",
+    "camera2"
+  ],
+  "roles": {
+    "camera3": "ordinary wrist/scene RGB",
+    "camera1": "optical tactile sensor 1",
+    "camera2": "optical tactile sensor 2"
+  },
+  "anatomical_left_right": "not established; no anatomical side labels are assigned",
+  "verification": {
+    "method": "visual inspection of actual decoded frames",
+    "demo_id": "UsbPlug_100",
+    "frame_index": 120,
+    "split": "train",
+    "montage": "artifacts/camera_identity_pilot.jpg",
+    "source_sha256": {
+      "camera1.mp4": "34868ddbd1a4301af5fe9393f5b89b63f1b31101e7fa7fab55d5b062e23503eb",
+      "camera2.mp4": "e616e37ca300d9e9bb71eb7856ad5ee6ef45eb444e6dd5b9c424fe4a5c9dc0d5",
+      "camera3.mp4": "b658c47c0e8da1af7c6284ca45fe864b563e0cf822596ac9b7e5165e78658658"
+    }
+  },
+  "sample_contract": {
+    "frames": "uint8[16,3,224,224,3] RGB; camera order as above",
+    "state": "float32[16,7]; relative TCP xyz, rotation-vector xyz, relative gripper distance",
+    "video_frame_indices": "int64[16,3] source frame indices",
+    "video_timestamps": "float64[16,3] original relative MP4 timestamps in seconds",
+    "csv_row_indices": "int64[16] original ordered row indices",
+    "csv_timestamps": "float64[16] original absolute Unix timestamps; metadata only",
+    "normalized_progress": "float64[16], equally spaced from 0 to 1",
+    "alignment": "Independent normalized frame/row progression; not exact cross-sensor timestamp synchronization",
+    "rotation": "rotvec(R_initial.inverse * R_current), radians; source quaternions interpreted as w,x,y,z and normalized",
+    "position_gripper_units": "native source units preserved; no unverified unit conversion",
+    "resize": "OpenCV INTER_AREA to224x224 RGB",
+    "absolute_timestamps_used_as_features": false,
+    "filenames_or_task_ids_used_as_features": false
+  },
+  "frozen_split_sha256": "ddf3d50bc2567347ef4aace1ae26b6767dcbd66eb7a199d5ff2eeabcb8e87e3d"
+}

@@ -1,9 +1,9 @@
 {
   "format_version": 1,
-  "frozen_at_utc": "2026-11-27T10:56:30.024754+00:00",
+  "frozen_at_utc": "2026-11-27T11:05:54.067489+00:00",
   "project": "FreeTacMan multisensor fusion coursework",
   "archive_prefix": "freetacman-fusion/",
-  "source_snapshot_sha256": "acb4f87362df97f8779d948d97b7ecc978e47ea87f0d6e8b75cd5d0845dad6d5",
+  "source_snapshot_sha256": "27aa281a82a36ed8f1bc0327d3e10fc701f4569ef382cc71f989f12fee25efcf",
   "counts": {
     "checkpoints": 36,
     "formal_prediction_pairs": 1221,
@@ -560,8 +560,8 @@
     },
     {
       "path": "docs/protocol.md",
-      "bytes": 23967,
-      "sha256": "a9348ace50eba79065428e04da984696147cf1864d068ab66e90d86a4989cf3a"
+      "bytes": 23844,
+      "sha256": "3b719f1fb90263508a43c9822cbbc6f1cb96da66bfefbaf2cac2d5c28435f028"
     },
     {
       "path": "docs/references.bib",
@@ -580,13 +580,13 @@
     },
     {
       "path": "docs/report_outline.md",
-      "bytes": 10372,
-      "sha256": "351cd477ba81590fa941df1487b048b8e77c265b7fa88ae078968a3bd64cbf61"
+      "bytes": 10187,
+      "sha256": "442bff49c99eaef7118c7891d6300fec45dc6159bf73f9b5975d995e65f0db92"
     },
     {
       "path": "docs/slides_outline.json",
-      "bytes": 13895,
-      "sha256": "c5fc30001222b687c069dc51b670939d8a596216547515f3d4c94593eceb714b"
+      "bytes": 13788,
+      "sha256": "43c354befd8b930c3070faae55cc92b53ead0cde44a650f83c6b7184d1ebba8e"
     },
     {
       "path": "docs/task_specification.md",
@@ -601,7 +601,7 @@
     {
       "path": "evidence_manifest.json",
       "bytes": 704707,
-      "sha256": "a9a2cef6dc2bd6ada77e478d94eda76d2dbe74a38e36be8426482da9b737eabe"
+      "sha256": "a6971096c2109a48071e362406e69f5d843a6f2731a98e883998561ba4678aab"
     },
     {
       "path": "manifests/audit.json",
@@ -14471,7 +14471,7 @@
     {
       "path": "source_manifest.json",
       "bytes": 26122,
-      "sha256": "68479443556f806adb699cc554fab4e12f695abc63e3c1dd54a10a1085edcc81"
+      "sha256": "6af0e12c1dc57ac62f45c69f4de0c4e7502fdf3b98f7d77a8b85c813a6170ea8"
     },
     {
       "path": "src/freetacman_fusion/__init__.py",
@@ -14585,7 +14585,7 @@
     }
   ],
   "total_files_without_this_manifest": 2912,
-  "total_uncompressed_bytes_without_this_manifest": 223786620,
+  "total_uncompressed_bytes_without_this_manifest": 223786205,
   "excluded": {
     "raw_data": "Reproduce from pinned source URLs and source SHA-256 values in manifests/splits.json; original MP4/CSV files are excluded.",
     "prepared_samples": "Reproduce with scripts/prepare_data.py prepare; 640 full sampled-image NPZs are excluded.",

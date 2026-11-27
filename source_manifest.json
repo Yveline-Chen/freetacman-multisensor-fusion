@@ -1,7 +1,7 @@
 {
   "format_version": 1,
-  "frozen_at_utc": "2026-11-27T10:56:29.451309+00:00",
-  "source_snapshot_sha256": "acb4f87362df97f8779d948d97b7ecc978e47ea87f0d6e8b75cd5d0845dad6d5",
+  "frozen_at_utc": "2026-11-27T11:05:53.456114+00:00",
+  "source_snapshot_sha256": "27aa281a82a36ed8f1bc0327d3e10fc701f4569ef382cc71f989f12fee25efcf",
   "files": [
     {
       "path": ".gitignore",
@@ -420,8 +420,8 @@
     },
     {
       "path": "docs/protocol.md",
-      "bytes": 23967,
-      "sha256": "a9348ace50eba79065428e04da984696147cf1864d068ab66e90d86a4989cf3a"
+      "bytes": 23844,
+      "sha256": "3b719f1fb90263508a43c9822cbbc6f1cb96da66bfefbaf2cac2d5c28435f028"
     },
     {
       "path": "docs/references.bib",
@@ -440,13 +440,13 @@
     },
     {
       "path": "docs/report_outline.md",
-      "bytes": 10372,
-      "sha256": "351cd477ba81590fa941df1487b048b8e77c265b7fa88ae078968a3bd64cbf61"
+      "bytes": 10187,
+      "sha256": "442bff49c99eaef7118c7891d6300fec45dc6159bf73f9b5975d995e65f0db92"
     },
     {
       "path": "docs/slides_outline.json",
-      "bytes": 13895,
-      "sha256": "c5fc30001222b687c069dc51b670939d8a596216547515f3d4c94593eceb714b"
+      "bytes": 13788,
+      "sha256": "43c354befd8b930c3070faae55cc92b53ead0cde44a650f83c6b7184d1ebba8e"
     },
     {
       "path": "docs/task_specification.md",

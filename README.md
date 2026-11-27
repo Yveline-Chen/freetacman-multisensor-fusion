@@ -6,6 +6,30 @@
 
 GitHub：<https://github.com/Yveline-Chen/freetacman-multisensor-fusion>
 
+## 已完成实验与主要发现
+
+已完成 36 个检查点、七种主方法与四种消融的三种子对比、37 种评价条件和独立首帧诊断。1,221 组主评测与 3 组诊断结果均保留逐样本预测。独立复核对 117,504 条预测记录重算指标，和发布汇总的最大差异为 0。
+
+下表均为 Macro-F1 百分比，`±` 为三个训练种子的样本标准差。
+
+| 方法 | 正常条件 | 平衡鲁棒分数 |
+|---|---:|---:|
+| V-only | 100.000 ± 0.000 | N/A |
+| T-only | 99.304 ± 0.602 | N/A |
+| S-only | 97.913 ± 0.000 | N/A |
+| Late Fusion | 100.000 ± 0.000 | **99.845 ± 0.033** |
+| Concat | 100.000 ± 0.000 | 92.671 ± 1.071 |
+| 官方 EmbraceNet | 100.000 ± 0.000 | 93.391 ± 2.057 |
+| 质量感知门控 | 100.000 ± 0.000 | 94.257 ± 0.862 |
+
+**简单的 Late Fusion 是本次完整覆盖鲁棒性比较中的最佳方法。** 门控比 Concat 高 1.586 个百分点，比 EmbraceNet 高 0.866 个百分点，但比 Late 低 5.588 个百分点，固定等权特征消融也略高于门控。三次重复不足以声称统计显著优势。
+
+首帧视觉重新训练达到 **99.652 ± 0.602%**，说明这一划分的静态外观线索很强。正常条件接近满分不能证明模型学习了复杂时序接触推理。仅保留 S 时，门控为 **37.808%**，独立 S 与 Late 为 **97.913%**。训练按原规划只丢弃一路模态，没有直接覆盖单模态训练输入，而且门控三个种子都因干净验证集最早满分而选中第 1 轮检查点。这些是解释失败的协议限制，测试后没有据此调参重训。
+
+在“视觉缺失 + 触觉噪声 0.05”条件下，门控只有 **54.289%**，Late 为 **98.957%**。案例也保留了门控失败而 Concat 正确的反例。门控会降低受遮挡模态的平均权重，但权重变化不等于可靠性校准或因果解释。
+
+质量门控有 **307,401 个可训练参数**。CPU 2 线程、batch 1 的完整采样帧推理中位数为 **427.78 ms/示范**，已归一化缓存张量分类为 **0.743 ms/示范**。13 个特征缓存的提取时间合计约 1,610.56 秒。完整数字和计时边界分别在 `results/evaluation/aggregate.json`、`results/efficiency.json` 与 `results/validation/formal_output_audit.json`。
+
 ## 数据与任务
 
 | 标签 | 官方任务目录 | 类别 | 训练 | 验证 | 测试 |
@@ -85,7 +109,7 @@ python scripts/analyze_cases.py
 python -m pytest -q
 ```
 
-完整参数可用各脚本 `--help` 查看。`data/features/extraction.json` 记录图像尺寸、预训练权重 URL/哈希、像素扰动定义、各缓存哈希与实测提取时间。运行配置、每轮日志、最佳验证预测及权重位于 `results/runs/<method>/seed_<seed>/`。完整测试预测保留在 `results/evaluation/<method>/seed_<seed>/`。
+完整参数可用各脚本 `--help` 查看。随包提供的 `results/features_extraction.json` 记录图像尺寸、预训练权重 URL/哈希、像素扰动定义、各缓存哈希与实测提取时间；重新生成缓存后，该记录写入 `data/features/extraction.json`。运行配置、每轮日志、最佳验证预测及权重位于 `results/runs/<method>/seed_<seed>/`。完整测试预测保留在 `results/evaluation/<method>/seed_<seed>/`。
 
 ## 模型与公平性
 
@@ -137,6 +161,37 @@ python -m pytest -q
 | `demo/` | 小规模真实特征和已训练门控权重 |
 
 原始 MP4/CSV 和大体积中间缓存通过固定下载清单复现，不放入 GitHub。报告、PPT、全部日志/预测/权重的提交包保存同一版本。若仓库中的证据使用分卷 ZIP，运行 `scripts/unpack_evidence.py` 恢复原目录，完整文件哈希由交付清单校验。
+
+## 提交材料与完整性核验
+
+- `delivery/FreeTacMan_Multisensor_Report.pdf`：IEEE Conference 10pt 双栏英文技术报告。
+- `delivery/FreeTacMan_Multisensor_Presentation.pptx`：12 页中文展示，表格、结构图和曲线可编辑。
+- `delivery/FreeTacMan_Multisensor_Presentation.pdf`：PPT 的固定版面预览。
+- `dist/freetacman-fusion-submission.zip`：完整提交包，直接保留代码、报告、PPT、全部权重和逐样本结果的目录结构。
+- `dist/freetacman-fusion-source.zip`：较小的源码快照；GitHub 根目录的证据分卷提供全部训练与测试证据。
+
+PPT 使用 Noto Sans CJK SC 字体，保留原生文本、六张表格、结构图和三张内嵌数据图表。已检查文件结构、图表与工作簿数据一致性，并逐页查看最终文件的渲染；当前环境没有桌面 PowerPoint 或 Google Slides，未声称完成这两个应用中的打开测试。PDF 预览来自最终 PPTX 的 2 倍分辨率页面渲染，供固定版面展示。
+
+从 GitHub 下载后，可用 Python 标准库完成证据恢复与校验，无需先安装 PyTorch：
+
+```bash
+python scripts/unpack_evidence.py
+python scripts/verify_delivery.py --mode files
+```
+
+完整提交包已经包含展开的证据目录，无需运行分卷恢复。若本地保留原始 ZIP，可以运行以下命令，将 `--submission` 后的参数替换为原始 ZIP 的实际路径：
+
+```bash
+python scripts/verify_delivery.py --mode submission --submission /path/to/freetacman-fusion-submission.zip
+```
+
+报告源文件可用包含 XeLaTeX 和 BibTeX 的完整 TeX Live 重建；同时需要 Poppler 的 `pdfinfo` 和 `pdftotext`。构建程序会读取 `configs/submission_metadata.json` 更新作者区：
+
+```bash
+python scripts/build_report.py --output delivery/FreeTacMan_Multisensor_Report.pdf
+```
+
+作者姓名、学号、单位和各成员的实际贡献尚未提供，集中保留在 `configs/submission_metadata.json` 中；报告与 PPT 未虚构署名或分工完成情况。提交前应填写这些个人信息。仓库保持私有，尚未向课程平台提交。
 
 ## 引用与第三方来源
 

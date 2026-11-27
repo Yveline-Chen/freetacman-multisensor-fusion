@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/idearibosome/embracenet",
+  "commit": "c61b63dadc6fc8d719bb77475f4734f62697144e",
+  "license": "MIT",
+  "modifications": false,
+  "files_sha256": {
+    "LICENSE": "63def471f62dc22e08dddc85b61c2c1e46a853542e81081951694d8feabe6ccc",
+    "embracenet_pytorch/__init__.py": "8d855ba85ba8c83fd0541bc56098aabc6426ed6f4937442da08600495e0b7d4b",
+    "embracenet_pytorch/embracenet.py": "8b3414181bd77cf37bb2f5b39d43bb2ce6cbd73bcf5afa8dbccb6b4e1d11df05"
+  }
+}

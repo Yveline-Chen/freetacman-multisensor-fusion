@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "language": "zh-CN",
+  "slide_count": 12,
+  "aspect_ratio": "16:9",
+  "status": "content skeleton; result-dependent slides require actual saved evidence before delivery",
+  "title": "面向模态缺失与观测退化的视觉—触觉—运动状态融合操作识别",
+  "subtitle": "基于 FreeTacMan 的实验研究",
+  "author_metadata": {
+    "first_author": null,
+    "other_authors": [
+      null,
+      null,
+      null
+    ],
+    "affiliation": null,
+    "course": "多传感器课程",
+    "verified_contributions": null,
+    "note": "用户为第一作者；未经确认的拟填姓名仅保存在元数据，封面使用课程项目汇报。其余成员姓名与实际贡献尚未提供。",
+    "first_author_confirmed": false,
+    "first_author_status": "proposed from prior project context; not independently confirmed in the current task",
+    "proposed_name_unverified": "陈亿林"
+  },
+  "style": {
+    "font": "Noto Sans CJK SC",
+    "principle": "真实样例、简洁图表、清晰单位；同一方法在各页使用同一颜色",
+    "notes": "外部来源放入相关页的演讲者备注；结果图从实际指标文件生成。"
+  },
+  "global_constraints": [
+    "恰好12页，包含封面和结论页。",
+    "任何结果数值必须来自保存的评估或计时文件，不以预期趋势代替。",
+    "正式交付前所有 evidence_required 项必须满足或明确披露未完成范围。",
+    "误差条为固定测试集上三个训练种子的样本标准差，不称为置信区间。",
+    "camera1/camera2只称触觉传感器1/2，未确认解剖左右。",
+    "输入按归一化记录进度对应，不宣称硬件精确同步。",
+    "没有会话ID，不宣称跨会话或跨环境泛化。",
+    "实际为CPU运行、128像素编码器输入；不得填GPU测量值。"
+  ],
+  "slides": [
+    {
+      "number": 1,
+      "title": "面向退化观测的多传感器操作识别",
+      "subtitle": "基于 FreeTacMan 的视觉—触觉—运动状态融合",
+      "layout": "title with one real multimodal sample strip",
+      "confirmed_content": [
+        "课程项目汇报",
+        "八类操作识别 · 可复现实验 · 缺失与退化评测"
+      ],
+      "metadata_note": "作者姓名与实际贡献待作者确认／补充；不将未核实姓名作为封面作者。",
+      "evidence_required": [
+        "真实训练示范的场景与两路触觉图像"
+      ],
+      "speaker_notes": "本项目识别整条示范的操作类别，不等同于机器人执行成功率。封面姓名信息只填写已知内容。",
+      "sources": [
+        "https://arxiv.org/abs/2506.01941",
+        "https://huggingface.co/datasets/OpenDriveLab/FreeTacMan"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "三个问题贯穿实验",
+      "layout": "three research questions with concise task definition",
+      "confirmed_content": [
+        "融合是否优于单独使用视觉、触觉或运动状态？",
+        "某一路缺失或观测退化时，剩余信息能否补偿？",
+        "质量感知动态权重是否优于简单融合与公开基线？"
+      ],
+      "supporting_text": "输入一条示范的三模态序列，输出八类操作之一。主指标：Macro-F1。",
+      "evidence_required": [],
+      "speaker_notes": "这三个问题是待检验的假设，不预先假设门控方法取胜。正常精度、鲁棒性和计算成本分别评价。",
+      "sources": []
+    },
+    {
+      "number": 3,
+      "title": "八类操作与固定数据划分",
+      "layout": "eight-class real-image grid plus compact split table",
+      "confirmed_content": [
+        "USB插接、拉抽屉、倒水、搅拌",
+        "擦板、锤击、拉拉链、挤牙膏",
+        "冻结选择：每类80条，共640条",
+        "每类56训练 / 12验证 / 12测试；总计448 / 96 / 96"
+      ],
+      "footnote": "以最终解码审计为准；完整示范分组，UsbPlug_100—109只进入训练开发。",
+      "evidence_required": [
+        "manifests/splits.json",
+        "完整数据审计记录",
+        "每类真实多模态样例"
+      ],
+      "speaker_notes": "数据修订固定为030316fb41d6fa1e58cccb4bbe0f6fddbb932671。已进行源文件完整性选择与精确哈希去重；没有可靠会话ID，不能把该划分称为跨会话测试。",
+      "sources": [
+        "https://huggingface.co/datasets/OpenDriveLab/FreeTacMan"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "统一三模态输入，保留真实时间元数据",
+      "layout": "three modality rows and one preprocessing note",
+      "confirmed_content": [
+        "V：camera3，腕部／场景RGB图像",
+        "T：camera1 + camera2，两路光学触觉共同组成一个模态",
+        "S：相对TCP位置3维 + 相对旋转3维 + 夹爪变化1维",
+        "每条示范16个有序进度点；训练集拟合标准化参数"
+      ],
+      "footnote": "归一化记录进度对应不等于精确时间同步；原视频时间与CSV时间仍保留。",
+      "evidence_required": [
+        "manifests/camera_mapping.json",
+        "manifests/pilot_preparation.json"
+      ],
+      "speaker_notes": "camera1/2未确认解剖左右，只称触觉传感器1/2。UsbPlug_100的CSV跨度约10.017秒而视频8秒，说明不能直接宣称精确同步。文件名、编号、绝对时间戳不作为分类特征。",
+      "sources": []
+    },
+    {
+      "number": 5,
+      "title": "冻结图像编码器，训练轻量时序分类器",
+      "layout": "native editable method structure diagram",
+      "confirmed_content": [
+        "共享冻结ResNet18：V 512维，双触觉拼接1024维",
+        "各模态映射128维，保留16点顺序",
+        "融合序列 → GRU → 八类概率",
+        "统一128×128编码器输入；采样缓存保留224×224"
+      ],
+      "footnote": "CPU吞吐预试验：224像素60.97图/秒；128像素237.61图/秒。该选择在比较测试结果前完成。",
+      "evidence_required": [
+        "results/runtime.json",
+        "最终执行模型配置"
+      ],
+      "speaker_notes": "共享编码器只计一份存储参数，但仍处理三路图像。特征缓存降低重复训练成本，不能把编码器成本从完整推理延迟中删去。输入尺寸公平地用于所有方法与扰动条件。",
+      "sources": [
+        "https://arxiv.org/abs/1512.03385",
+        "https://aclanthology.org/D14-1179/"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "门控只读取观测质量与可用信息",
+      "layout": "gate equation plus observable-quality panel",
+      "confirmed_content": [
+        "hₜ = αV,ₜzV,ₜ + αT,ₜzT,ₜ + αS,ₜzS,ₜ",
+        "不可用模态权重为0，其余权重重新归一化",
+        "图像：亮度、对比度、拉普拉斯能量、截断比例、平坦比例",
+        "状态：有效比例、位置／旋转／夹爪步长、近常值比例",
+        "训练时以0.3概率随机丢弃一个完整可用模态"
+      ],
+      "footnote": "模型不读取注入噪声强度、目标遮挡面积或测试条件标签。",
+      "evidence_required": [
+        "src/freetacman_fusion/features.py",
+        "src/freetacman_fusion/models.py",
+        "最终训练配置"
+      ],
+      "speaker_notes": "质量统计不是完美可靠性指标，例如噪声可提高高频能量。权重是模型行为描述，不是因果贡献或传感器健康概率。Concat对照接收相同显式质量输入。",
+      "sources": []
+    },
+    {
+      "number": 7,
+      "title": "七种方法使用同一实验条件",
+      "layout": "methods table with small training-settings strip",
+      "confirmed_content": [
+        "单模态：V-only、T-only、S-only",
+        "简单融合：概率等权平均、特征拼接",
+        "公开基线：官方EmbraceNet模块",
+        "提出方法：质量感知门控 + 模态丢弃",
+        "AdamW；lr=0.001；batch=32；最多50轮；验证F1早停8轮",
+        "训练种子42、43、44；同一固定测试集"
+      ],
+      "footnote": "同数据、同表示、同测试扰动；Concat/EmbraceNet/门控共用外部增强与模态丢弃。",
+      "evidence_required": [
+        "各方法实际run配置与日志",
+        "third_party/embracenet/UPSTREAM.json"
+      ],
+      "speaker_notes": "EmbraceNet复现范围为官方融合模块接入本识别任务，不声称复现原论文数据或分数。默认固定顺序批次与种子的一次随机采样，按实际执行配置说明。三种子误差条为样本标准差。",
+      "sources": [
+        "https://arxiv.org/abs/1904.09078",
+        "https://github.com/idearibosome/embracenet",
+        "https://arxiv.org/abs/1711.05101"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "正常观测下的识别表现",
+      "layout": "measured main-results plot plus confusion insight",
+      "confirmed_content": [
+        "报告Accuracy与Macro-F1的三种子均值±样本标准差",
+        "结合类别混淆说明效果来源与失败类别"
+      ],
+      "result_slots": [
+        "七方法主结果图或表",
+        "完整门控的混淆矩阵或最主要混淆类别",
+        "由实际结果确定的一句结论"
+      ],
+      "evidence_required": [
+        "全部三种子clean测试指标",
+        "逐示范预测",
+        "混淆矩阵"
+      ],
+      "speaker_notes": "必须用实际结果填写。若视觉单模态已经很强，讨论静态对象／背景识别可能性；如首帧诊断已完成，可在备注补充，不能凭高准确率推断学会了接触动力学。",
+      "sources": []
+    },
+    {
+      "number": 9,
+      "title": "缺少某个传感器后会发生什么",
+      "layout": "seven-subset robustness heatmap or grouped chart",
+      "confirmed_content": [
+        "VTS、VT、VS、TS、V、T、S共七种输入组合",
+        "相同可用标记；Late Fusion对剩余分支重新平均",
+        "单模态唯一输入缺失记为不适用"
+      ],
+      "result_slots": [
+        "融合方法各输入组合的Macro-F1",
+        "最敏感缺失条件与实际下降幅度",
+        "门控或简单融合的真实补偿／失败案例"
+      ],
+      "evidence_required": [
+        "七组合各方法各种子结果",
+        "对应正常条件基准"
+      ],
+      "speaker_notes": "V+T重新训练消融与VTS模型缺失S推理是不同问题，不能混为一个结果。综合缺失分数只平均六种非完整组合，不重复计入正常条件。",
+      "sources": []
+    },
+    {
+      "number": 10,
+      "title": "从像素退化到相对时间错位",
+      "layout": "three compact measured robustness panels",
+      "confirmed_content": [
+        "V或T像素高斯噪声：σ=0.02 / 0.05 / 0.10",
+        "V或T持续遮挡：面积10% / 30% / 50%",
+        "双触觉相对偏移−2 / −1 / 0 / +1 / +2个采样位置",
+        "时间错位统一12点窗口，含共同移窗与T-only对照"
+      ],
+      "result_slots": [
+        "噪声与遮挡实测曲线",
+        "时间错位及窗口对照曲线",
+        "V遮挡30%+S缺失，以及V缺失+T噪声0.05实测结果"
+      ],
+      "evidence_required": [
+        "实际像素腐蚀后重提取特征的日志",
+        "各扰动条件指标",
+        "12点零偏移与两类控制结果"
+      ],
+      "speaker_notes": "噪声和遮挡在像素层实施，之后重新计算ResNet与质量特征。时间错位横轴是采样点偏移，不是毫秒。噪声、遮挡与缺失三家族先各自平均再等权汇总，时间错位独立展示。",
+      "sources": []
+    },
+    {
+      "number": 11,
+      "title": "改进来自哪里，计算代价多大",
+      "layout": "measured ablation + CPU efficiency + small case panel",
+      "confirmed_content": [
+        "消融：固定等权、无质量、无模态丢弃、V+T重训",
+        "效率：唯一／可训练参数、训练时间、完整推理、缓存分类、融合模块",
+        "相同硬件、批量、输入长度与预热；GPU指标不适用"
+      ],
+      "result_slots": [
+        "最关键消融差异与三种子不确定性",
+        "实际CPU延迟分解与单位",
+        "一个有代表性的成功或失败示范及权重变化"
+      ],
+      "evidence_required": [
+        "四消融完整run结果",
+        "计时receipt与参数统计",
+        "案例选择规则及逐示范预测"
+      ],
+      "speaker_notes": "不要用缓存分类延迟冒充完整系统延迟。共享编码器参数计一次但执行三路。案例不能只挑成功样本；权重响应也不构成因果解释。",
+      "sources": []
+    },
+    {
+      "number": 12,
+      "title": "结论、局限与复现入口",
+      "layout": "three measured answers plus limitations and repository link",
+      "confirmed_content": [
+        "局限：示范级划分无会话隔离；对象／背景可能提供捷径",
+        "局限：进度对应不等于精确同步；合成退化不覆盖所有真实故障",
+        "复现包：固定清单、环境、配置、三种子日志、权重、预测与Demo"
+      ],
+      "result_slots": [
+        "三个研究问题的实际答案",
+        "已验证的GitHub仓库与快速演示链接",
+        "仅填写真实确认的团队贡献"
+      ],
+      "evidence_required": [
+        "最终结果总结",
+        "GitHub仓库可访问性验证",
+        "真实小样本Demo运行输出"
+      ],
+      "speaker_notes": "只总结实际支持的结论；如果提出方法未领先，应如实报告。外部课程提交未由创建GitHub仓库授权自动包含。其余成员元数据尚未提供时保留明确说明，不能虚构。",
+      "sources": [],
+      "repository_url": "https://github.com/Yveline-Chen/freetacman-multisensor-fusion"
+    }
+  ]
+}

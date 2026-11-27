@@ -1,0 +1,227 @@
+% Build from docs/ with IEEEtran.cls and IEEEtran.bst on the TeX search path.
+% Generated result fragments belong in docs/generated/. Do not replace absent
+% experiments with plausible values. See docs/report_build_contract.md.
+% IEEEtran's Times family uses the traditional font encoding. This also avoids
+% XeLaTeX silently falling back from an undefined TU/ptm shape to Latin Modern.
+\renewcommand{\rmdefault}{ptm}
+\RequirePackage[OT1]{fontenc}
+\documentclass[conference,10pt]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,array}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifXeTeX
+  \newcommand{\CJKText}[1]{{\font\cn="Noto Serif CJK SC" at 11pt\cn #1}}
+\else
+  \newcommand{\CJKText}[1]{#1}
+\fi
+\graphicspath{{../results/figures/}{../artifacts/figures/}{../artifacts/}{generated/}}
+\newcommand{\method}{Quality-aware gate}
+\newcommand{\dataset}{FreeTacMan}
+\newcommand{\pdim}{128}
+\newcommand{\hdim}{128}
+\newcommand{\DatasetRevision}{030316fb41d6fa1e58cccb4bbe0f6fddbb932671}
+\newcommand{\EmbraceRevision}{c61b63dadc6fc8d719bb77475f4734f62697144e}
+\newcommand{\ReportBuildStatus}{Draft: measured-results fragments have not yet been incorporated.}
+\newcommand{\MeasuredAbstract}{The final comparison and numerical conclusions are to be inserted from the saved three-seed evaluation outputs; no performance result is asserted in this draft.}
+\newcommand{\RepositoryURL}{The repository is \url{https://github.com/Yveline-Chen/freetacman-multisensor-fusion}.}
+\newcommand{\ReportAuthorNames}{Course project team}
+\newcommand{\ReportAuthorDetails}{Multisensor Fusion Coursework\\Author metadata to be completed}
+\newcommand{\TeamMetadataNote}{Author identities, affiliations, student identifiers and verified contributions remain to be supplied by the project team before course submission.}
+\InputIfFileExists{generated/report_macros.tex}{}{}
+\InputIfFileExists{generated/author_metadata.tex}{}{}
+\newcommand{\ResultInput}[2]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\par\noindent\textcolor{red!65!black}{\textbf{Draft evidence slot.} #2}\par}}
+\newcommand{\EvidenceFigure}[4][\columnwidth]{%
+  \begin{figure}[t]\centering
+  \IfFileExists{../results/figures/#2.pdf}{\includegraphics[width=#1]{#2.pdf}}{%
+    \IfFileExists{../results/figures/#2.png}{\includegraphics[width=#1]{#2.png}}{%
+      \fbox{\parbox[c][1.05in][c]{0.91\columnwidth}{\centering\small Draft figure slot: \texttt{\detokenize{#2}}.\\Only a plot generated from saved evidence belongs here.}}}}
+  \caption{#3}\label{#4}\end{figure}}
+\newcommand{\WideEvidenceFigure}[4][\textwidth]{%
+  \begin{figure*}[!t]\centering
+  \IfFileExists{../results/figures/#2.pdf}{\includegraphics[width=#1]{#2.pdf}}{%
+    \IfFileExists{../results/figures/#2.png}{\includegraphics[width=#1]{#2.png}}{%
+      \fbox{\parbox[c][1.05in][c]{0.91\textwidth}{\centering\small Draft figure slot: \texttt{\detokenize{#2}}.\\Only a figure generated from saved evidence belongs here.}}}}
+  \caption{#3}\label{#4}\end{figure*}}
+\hyphenation{Free-Tac-Man Embrace-Net}
+\setcounter{dbltopnumber}{5}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+
+\title{Quality-Aware Visual--Tactile--State Fusion for Manipulation Recognition under Missing and Degraded Observations}
+\author{\IEEEauthorblockN{\ReportAuthorNames}
+\IEEEauthorblockA{\ReportAuthorDetails}}
+
+\begin{document}
+\maketitle
+\ifx\ReportBuildStatus\empty\else
+\begin{center}\small\textcolor{red!65!black}{\ReportBuildStatus}\end{center}
+\fi
+
+\begin{abstract}
+We evaluate eight-class manipulation recognition from scene vision, two optical tactile cameras treated as one modality, and relative motion state in FreeTacMan. A pinned 640-demonstration subset is divided into 448/96/96 training/validation/test examples. Frozen ResNet18 features feed common lightweight projections and a temporal classifier. The proposed quality-aware gate uses observed image/state statistics and explicit availability, without access to injected corruption strength. Seven main methods and four ablations share representations, augmentation, splits and checkpoint selection. Three training seeds are evaluated under missing modalities, pixel noise, persistent occlusion, relative offsets with window controls, and combined degradation. \MeasuredAbstract
+\end{abstract}
+
+\begin{IEEEkeywords}
+multisensor fusion, tactile sensing, manipulation recognition, missing modalities, robustness, \dataset
+\end{IEEEkeywords}
+
+\section{Introduction}
+Contact-rich manipulation involves several observable processes. Scene images describe objects and visible motion, tactile images describe local interaction at a contact surface, and motion-state trajectories describe how the tool and gripper move. These measurements need not fail together. A scene view may become occluded while the tactile contact remains observable, and a tactile image may be noisy while the motion trajectory remains informative. Such complementarity motivates a recognition system whose dependence on individual sensors can change with the available observations.
+
+\dataset{} provides recorded visual, tactile, and pose information from a robot-free collection system for contact-rich manipulation~\cite{wu2025freetacman,opendrivelab_freetacman_data}. We repurpose an eight-task subset for demonstration-level classification. The goal is to identify which recorded manipulation category produced the observations. It is not to learn a robot policy or estimate physical manipulation success. This distinction matters: task-label recognition can be useful for organizing or monitoring demonstrations, but it does not directly establish closed-loop control capability.
+
+The study asks three questions. First, does multimodal fusion improve recognition over each individual source? Second, what failures occur when a sensor disappears, images are corrupted, or modality sequences are shifted relative to one another? Third, can an input-quality-aware gate offer a useful tradeoff against simpler fusion and an existing public fusion module? The proposed gate is a hypothesis to evaluate; an outcome favoring a unimodal or simpler model remains informative.
+
+The project contributes a pinned recognition pipeline, an explicitly masked per-position quality gate, and a common evaluation of seven main methods, four ablations, four degradation families, combined conditions and CPU efficiency. Reported metrics trace to saved predictions, selected checkpoints, configurations and source manifests.
+
+\section{Related Work}
+\subsection{Visuo-tactile demonstration data}
+\dataset{} introduces a wearable collection system combining visual and tactile observations with tracked motion for contact-rich manipulation~\cite{wu2025freetacman}. Its public release organizes demonstrations by manipulation task and includes video streams and trajectory records~\cite{opendrivelab_freetacman_data,opendrivelab_freetacman_code}. We use these recordings to construct supervised category labels from task membership. Our selected subset and recognition objective are separate from the original project's broader collection and policy-learning motivations. We report only the examples validated and used locally, rather than treating the upstream corpus size as our experimental scale.
+
+\subsection{Frozen visual representations and temporal modeling}
+Residual networks provide a standard image representation with shortcut connections that support deep visual feature learning~\cite{he2015resnet}. We use a frozen ImageNet-pretrained ResNet18 to make feature extraction common across methods and to limit repeated training cost. The same encoder processes scene and optical tactile images. This choice reduces implementation variability but is not a claim that ImageNet features are optimal for tactile deformation. The tactile domain can contain textures and contact changes unlike ordinary object photographs.
+
+A gated recurrent unit (GRU)~\cite{cho2014gru} processes ordered features. This common lightweight temporal classifier avoids training a large video backbone and permits relative-offset experiments with explicit content-window controls.
+
+\subsection{Fusion and missing observations}
+Equal averaging of unimodal probabilities and concatenation of features are transparent controls for the benefit of combining sources. They answer different questions: late fusion combines already formed decisions, whereas concatenation lets a trained classifier use cross-modal features. We additionally evaluate the official EmbraceNet module, which performs stochastic feature selection for multimodal classification and supports modality availability~\cite{choi2019embracenet,choi_embracenet_code}. The upstream source and MIT license are preserved at a pinned commit.
+
+Our EmbraceNet experiment reproduces its official \emph{fusion module} inside the shared \dataset{} recognition pipeline. It does not reproduce the original paper's benchmark datasets or reported scores. The proposed gate instead predicts a continuous weight for each available modality from its current representation and observed quality statistics. Modality dropout makes the train/test availability mismatch explicit. Ablations remove the learned weights, explicit quality, dropout, or motion state to distinguish these design choices.
+
+\section{Data and Recognition Task}
+\subsection{Pinned subset and labels}
+The source dataset is pinned at revision \texttt{030316fb41d6}; the manifest retains the full 40-character identifier. The frozen selection contains 80 demonstrations for each of the eight tasks in Table~\ref{tab:data}, for 640 demonstrations and 4,940,715,226 source-file bytes. Each selected record includes three required videos and one trajectory CSV. All 640 selected records were downloaded, sampled, and source-hash verified. The audit found no cross-split hash/content collision or recording-interval overlap. There are 164,820 CSV rows and 494,460 original video frames, yielding 30,720 sampled images. Download and decoding receipts, frame counts, trajectory lengths, source hashes, and any audit exclusions accompany the manifest.
+
+\begin{table}[t]
+\caption{Frozen demonstration-level split. Each row has 80 selected demonstrations.}
+\label{tab:data}\centering\small
+\begin{tabular}{lrrr}\toprule
+Task & Train & Validation & Test\\\midrule
+UsbPlug & 56 & 12 & 12\\
+PullDrawer & 56 & 12 & 12\\
+PourWater & 56 & 12 & 12\\
+Stir & 56 & 12 & 12\\
+WipeBoard & 56 & 12 & 12\\
+Hammer & 56 & 12 & 12\\
+Unzip & 56 & 12 & 12\\
+SqueezeToothpaste & 56 & 12 & 12\\\midrule
+Total & 448 & 96 & 96\\\bottomrule
+\end{tabular}
+\end{table}
+
+The split uses seed 42 and groups the complete demonstration: every camera, trajectory sample, window, and augmented variant stays in the same partition. The previously inspected \texttt{UsbPlug\_100}--\texttt{UsbPlug\_109} examples are forced into training/development. Exact shared source hashes are conservatively deduplicated before selection. Reliable session identifiers are not available, so this is a demonstration-level split, not a verified session- or environment-held-out evaluation. Filenames, task directory names, demonstration IDs, and absolute timestamps never enter the model.
+
+\WideEvidenceFigure{dataset_examples}{Real examples of the eight selected manipulation classes. For each class, the first training demonstration in the frozen manifest is shown at sampled position 8. V is camera3; T1 and T2 are camera1 and camera2. The displayed examples are descriptive and do not imply unseen-environment generalization.}{fig:data}
+
+\subsection{Verified sensors and normalized progress}
+Visual inspection of decoded training frames establishes \texttt{camera3} as the ordinary wrist/scene RGB view and \texttt{camera1} and \texttt{camera2} as optical tactile views. The latter are called tactile sensor 1 and tactile sensor 2 because anatomical left/right identity has not been established. The two tactile streams jointly form modality T; they are not counted as two independent modalities in the fusion comparisons.
+
+We sample 16 ordered positions independently along each stream's normalized recording progress. Original frame indices, MP4 times, CSV row indices, and trajectory timestamps remain in the data record. The common index is approximate progress correspondence, not verified hardware timestamp synchronization. Across 640 demonstrations, the median/maximum absolute CSV--video duration difference is 0.494/3.556 s; 459 repeated timestamp intervals occur in 121 trajectories. Row order is retained. This distinction is observable in the development example \texttt{UsbPlug\_100}: its trajectory spans approximately 10.017 s, while each 240-frame video declares 30 frames/s and an 8.0 s duration. Treating those durations as exactly interchangeable would overstate the alignment evidence.
+
+\subsection{Relative motion state}
+Let $p_t$ be TCP position, $R_t$ its rotation, and $g_t$ the gripper-distance field. The seven-dimensional state is
+\begin{equation}
+s_t=\left[p_t-p_0,\;\operatorname{Log}(R_0^{-1}R_t),\;g_t-g_0\right].
+\label{eq:state}
+\end{equation}
+The logarithm denotes a three-dimensional rotation vector in radians. Source quaternions are interpreted in $(w,x,y,z)$ order, normalized, and converted consistently. Relative orientation avoids treating quaternion sign changes as physical motion. Position and gripper fields retain their native source units; we do not assume an undocumented unit conversion. Scaling statistics are fitted only to the clean training split and saved with the model.
+
+\subsection{Image resolution and feature cache}
+Decoded sample frames are retained at $224\times224$ RGB resolution, then resized to $128\times128$ for the encoder. This resource choice was made before comparative test results. A six-thread CPU pilot with batch size 32, one warm-up batch, and three timed batches measured 60.97, 130.77, and 237.61 images/s at 224, 160, and 128 pixels respectively. The measured receipt is stored in \texttt{results/runtime.json}. The pilot measures throughput, not classification accuracy; all methods and corruption conditions share the selected 128-pixel input.
+
+The frozen encoder is TorchVision ResNet18 with \texttt{IMAGENET1K\_V1} weights, with the final classifier replaced by identity. RGB channels are normalized using means $(0.485,0.456,0.406)$ and standard deviations $(0.229,0.224,0.225)$. Scene features have dimension 512. Concatenating the two 512-dimensional tactile features gives dimension 1,024. A cache stores features, state, observed quality, availability, label, split, and demonstration ID in a fixed row order. IDs and split remain metadata only. Reusing features saves repeated encoder work during fusion training, but full inference still includes image encoding.
+
+\section{Quality-Aware Temporal Fusion}
+\WideEvidenceFigure[0.80\textwidth]{architecture}{Common recognition pipeline. Scene and two tactile image streams share one frozen ResNet18. The two tactile vectors form T; relative motion forms S. Projected features, observed quality, and availability determine per-position fusion before the shared GRU classifier.}{fig:architecture}
+\subsection{Shared projections and classifier}
+For modality $m\in\{V,T,S\}$ and position $t$, a learned projection produces
+\begin{equation}
+z_{m,t}=\operatorname{LN}\!\left(\operatorname{GELU}(W_m x_{m,t}+b_m)\right)\in\mathbb{R}^{\pdim}.
+\end{equation}
+The image inputs $x_{V,t}$ and $x_{T,t}$ are cached features; $x_{S,t}$ is the standardized relative state. The temporal head is one GRU layer with hidden size \hdim, followed by an eight-class linear classifier on its final hidden state. The hidden size is configuration-controlled so that a declared resource change can be propagated consistently rather than silently changing only one method.
+
+\subsection{Quality measured from the observations}
+The image-quality vector has five entries: grayscale mean, grayscale standard deviation, $\log(1+1000\,\mathbb{E}[L^2])$ for image Laplacian $L$, the fraction of pixels below 0.01 or above 0.99 grayscale intensity, and the fraction with $|L|<0.005$. The tactile-quality vector averages the corresponding statistics from the two tactile views. These simple quantities can respond to changed contrast, texture, clipping, and flat regions; none is assumed to be a perfect quality estimator.
+
+The state-quality vector contains the finite-value fraction, Euclidean position step, Euclidean rotation-vector step, absolute gripper step, and fraction of channels whose step magnitude is below $10^{-6}$. The first step is defined as zero. These continuity statistics are properties of the observation, not ground-truth failure labels. Feature, state and quality standardization uses clean training statistics only, with a safe treatment of constant channels.
+
+Corruption strengths and condition identifiers are never input features. In particular, the gate cannot see the injected Gaussian standard deviation, intended occlusion percentage, test split, or category label. It can only respond to the corrupted pixels through their representation and computed quality. Some quality statistics are not monotonic with corruption severity: Gaussian noise, for example, can increase high-frequency image energy. This makes the quality ablation necessary and prevents an unsupported interpretation of each statistic as calibrated reliability.
+
+\subsection{Masked per-position gate}
+Let $q_{m,t}$ be the observed quality vector and $a_{m,t}\in\{0,1\}$ the availability. A shared small scoring network computes
+\begin{equation}
+e_{m,t}=w_2^\top\operatorname{GELU}(W_1[z_{m,t};q_{m,t}]+b_1)+b_2,
+\end{equation}
+with 64 hidden units. The masked weights are
+\begin{equation}
+\alpha_{m,t}=\frac{a_{m,t}\exp(e_{m,t})}{\sum_j a_{j,t}\exp(e_{j,t})},\qquad
+h_t=\sum_m\alpha_{m,t}z_{m,t}.
+\label{eq:gate}
+\end{equation}
+Unavailable features and quality channels are zeroed, and their final weight is exactly zero. The remaining weights sum to one. All-missing samples are marked invalid and excluded from the supported condition set. A gate-weight trace describes the model's allocation of its features; it is not a causal attribution or a calibrated probability that a sensor is reliable.
+
+\subsection{Training augmentation and modality dropout}
+With probability 0.3, a training demonstration loses exactly one uniformly selected active modality, provided at least two remain available before the drop. A full sequence is dropped, rather than an unrelated random feature coordinate. The mask and affected quality values follow the same missingness operation. Concat, EmbraceNet, the full gate, and the relevant ablations share this external schedule. The no-dropout ablation removes this operation only; single-modality models cannot drop their sole input.
+
+The executed pixel-augmentation subset comprises separate V/T noise at $\sigma=0.05$ and V/T occlusion at 30\%, with a clean-sample probability of 0.5. The selected subset and sampling probabilities are stored in each configuration. Augmented inputs are generated from training demonstrations only. A deterministic per-demonstration, per-epoch seed makes the external augmentation independent of architecture-specific random-number consumption. Corruptions are applied to pixels before recomputing both image features and quality. Feature-space noise is never reported as pixel corruption.
+
+\subsection{Baselines and ablations}
+V-only, T-only, and S-only use the corresponding projection and the same temporal head. Late Fusion reuses the selected unimodal checkpoints and averages their class probabilities; it does not average logits or train a new head. When an input is missing, only surviving branches contribute.
+
+Concat Fusion concatenates projected features, the same 15 explicit quality values supplied to the gate, and three availability indicators. A learned projection returns to 128 dimensions before the GRU. This control distinguishes the gate mechanism from simply receiving additional quality information. The equal-feature ablation averages available projected features at each position.
+
+EmbraceNet uses the unmodified upstream module at commit \texttt{c61b63dadc6f}; the repository retains its full commit and source checksum. Docking is bypassed because the common projections already align dimensions. At each time point, it samples feature coordinates from available modalities with uniform available-modality selection probabilities. The same GRU follows. Evaluation uses a fixed ordered batch sequence and a seeded sampling protocol; the executed evaluation uses one sampling pass. Its count and batch order are retained because they affect both predictions and inference cost.
+
+The four main ablations are equal feature weights, learned gating without explicit quality, the full gate without modality dropout, and a V+T gate retrained without S. Testing the full VTS model with S absent is a different intervention from retraining V+T and is labeled separately.
+
+\section{Experimental Setup}
+\subsection{Training and selection}
+AdamW~\cite{loshchilov2019adamw} uses learning rate $10^{-3}$, weight decay $10^{-2}$, and batch size 32. Training runs for at most 50 epochs, with early stopping after eight consecutive epochs without improvement in clean validation Macro-F1. The earliest checkpoint among exact ties is retained. Seeds 42, 43, and 44 share the same data split. No test score determines a hyperparameter, data selection, augmentation severity, or checkpoint.
+
+The primary metric is Macro-F1 over the fixed eight labels, with zero-division behavior set to zero. Accuracy, class-wise precision/recall/F1, and confusion matrices provide complementary detail. Results are reported as mean and sample standard deviation across three training seeds. These repetitions measure training variability on the same test examples; the standard deviation is not a confidence interval or evidence from three independent data splits.
+
+\subsection{Missing modalities and image degradations}
+Missing-modality evaluation covers all seven nonempty subsets: VTS, VT, VS, TS, V, T, and S. Every method receives the same availability information. If a single-modality model's only sensor is absent, the cell is not applicable; it is not assigned zero accuracy and is not averaged into a fusion-method robustness ranking.
+
+Gaussian noise is added to pixel intensities in $[0,1]$ at $\sigma\in\{0.02,0.05,0.10\}$ and clipped to that interval. V and T are corrupted separately, with both tactile cameras affected for T. Noise is independently sampled over pixels, channels, frames, and tactile cameras. Persistent occlusion uses a gray block with intensity 0.5, square side lengths rounded from the target area, and one fixed position per demonstration and camera. Requested area fractions are 10\%, 30\%, and 50\%; actual pixel rounding follows the implementation. A common condition seed derived from 20261127, demonstration ID, condition, and camera makes every method see identical corrupted observations.
+
+The combined conditions are V occlusion 30\% with S absent, and V absent with T noise $\sigma=0.05$. They reuse exactly the corresponding pixel-corruption caches. We retain all individual conditions, their drops from the appropriate clean reference, and the worst condition; a single aggregate cannot reveal every failure mode.
+
+\subsection{Temporal offsets and controls}
+For $\delta\in\{-2,-1,0,+1,+2\}$, V and S use original positions 2 through 13 inclusive, while both tactile streams use positions $2+\delta$ through $13+\delta$. Quality and availability move with their respective tactile features. This yields 12 valid positions without circular wrap-around, repeated endpoints, or synthetic padding.
+
+Two controls use the same windows. A common-window control moves V, T, and S together; a T-only control evaluates the tactile model on the shifted tactile window. All temporal comparisons use the 12-step $\delta=0$ reference, rather than the 16-step clean score. The controls help separate changed event content from cross-modal misalignment. Offsets are expressed in sampled positions because the recordings are progress-aligned rather than verified synchronized in absolute time.
+
+\subsection{Balanced robustness and efficiency}
+Let $\mathcal{C}_{M}$ contain the six nonfull modality subsets, $\mathcal{C}_{N}$ the six nonzero noise conditions, and $\mathcal{C}_{O}$ the six occlusion conditions. For each training seed, the balanced score is
+\begin{equation}
+R=\frac{1}{3}\sum_{F\in\{M,N,O\}}\frac{1}{|\mathcal{C}_{F}|}\sum_{c\in\mathcal{C}_{F}}\operatorname{MacroF1}(c).
+\end{equation}
+We average seed-level summaries and report the family scores as well. Clean, temporal-offset, and combined conditions are excluded from this aggregate. This gives the three specified degradation families equal influence without allowing one family to dominate through a larger number of conditions.
+
+The host reports an AMD EPYC 9V74 processor, with nine logical CPUs available to this workload and no GPU. Training and final latency measurements use two CPU threads; image extraction uses six. The recorded software includes Python 3.12.14, PyTorch 2.8.0+cpu, TorchVision 0.23.0+cpu, NumPy 2.5.4, and OpenCV 4.11.0. Actual thread counts are recorded per operation. GPU memory is unavailable, not measured as zero. Efficiency separates one-time image-cache extraction, per-run training, full sampled-demonstration inference, cached-feature classification, and isolated fusion. Warm-up, repeats, batch size, thread count, and timed boundaries accompany median and p95 latency. Shared frozen encoder parameters are counted once, although its computation serves all three image streams.
+
+\section{Results}
+\label{sec:results}
+\ResultInput{results}{Insert the completed seven-method clean comparison, missingness results, noise and occlusion curves, temporal controls, combined conditions, four ablations, efficiency measurements, gate responses, and representative cases from the saved evaluation outputs. All numerical statements must identify their source file and supported condition.}
+
+\section{Discussion and Limitations}
+\ResultInput{discussion_findings}{Measured discussion fragment required.}
+The split lacks reliable session IDs, so we cannot claim generalization to unseen acquisition sessions, objects or environments. The 96 test demonstrations contain only 12 per class; a few errors materially affect Macro-F1. Progress alignment and synthetic corruption simplify real sensor timing and failures. Frozen generic image features and 128-pixel inputs were chosen for tractable CPU experiments, not shown to be optimal. Three seeds quantify training variability only. Future work should prespecify session-held-out evaluation, training on every supported availability subset and a degraded-validation checkpoint criterion, then evaluate on new unseen data. None of those changes is claimed as tested here.
+
+\section{Conclusion}
+\ResultInput{conclusion}{A final conclusion will state only measured findings, their applicable conditions, and the remaining limitations. The implemented protocol compares visual, tactile, and relative-state recognition under matched training and explicit availability, with pixel-level corruption and controlled temporal windows.}
+
+\section*{Reproducibility and Contribution Statement}
+The reproducibility package includes pinned data provenance, the fixed split, preprocessing and training configurations, the official EmbraceNet source and license, run logs, selected checkpoints, per-demonstration predictions, metric tables, figure-generation code, and a real-data prediction demo. \RepositoryURL.\ The quick demo reports class probabilities and, for the gated model, modality weights. Complete reproduction starts from downloading the selected source revision and continues through sampling, feature extraction, training, evaluation, and plotting.
+
+\TeamMetadataNote
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

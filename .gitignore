@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/raw/
+data/samples/
+data/features/
+data/features_pilot/
+.presentation-build/
+node_modules/
+delivery/
+docs/build/
+docs/build_probe/
+tmp/
+artifacts/qa/
+.env
+*.token

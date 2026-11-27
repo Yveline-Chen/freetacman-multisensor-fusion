@@ -1,0 +1,10 @@
+# CPU Torch is installed separately using the official PyTorch CPU index.
+numpy==2.5.4
+scipy==1.17.0
+pandas==2.2.3
+scikit-learn==1.8.0
+opencv-python-headless==4.11.0.86
+matplotlib==3.10.8
+PyYAML==6.0.4
+requests==2.34.2
+pytest==8.4.2

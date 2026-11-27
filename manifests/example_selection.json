@@ -1,0 +1,58 @@
+{
+  "examples": [
+    {
+      "task": "UsbPlug",
+      "demo_id": "UsbPlug_100",
+      "split": "train",
+      "sample_index": 8
+    },
+    {
+      "task": "PullDrawer",
+      "demo_id": "PullDrawer_4",
+      "split": "train",
+      "sample_index": 8
+    },
+    {
+      "task": "PourWater",
+      "demo_id": "PourWater_10",
+      "split": "train",
+      "sample_index": 8
+    },
+    {
+      "task": "Stir",
+      "demo_id": "Stir_1",
+      "split": "train",
+      "sample_index": 8
+    },
+    {
+      "task": "WipeBoard",
+      "demo_id": "WipeBoard_1",
+      "split": "train",
+      "sample_index": 8
+    },
+    {
+      "task": "Hammer",
+      "demo_id": "Hammer_1",
+      "split": "train",
+      "sample_index": 8
+    },
+    {
+      "task": "Unzip",
+      "demo_id": "Unzip_1",
+      "split": "train",
+      "sample_index": 8
+    },
+    {
+      "task": "SqueezeToothpaste",
+      "demo_id": "SqueezeToothpaste_2",
+      "split": "train",
+      "sample_index": 8
+    }
+  ],
+  "camera_order": [
+    "camera3",
+    "camera1",
+    "camera2"
+  ],
+  "selection": "First numeric training pilot per task, normalized-progress sample8 of16"
+}

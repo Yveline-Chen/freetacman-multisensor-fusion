@@ -1,0 +1,17 @@
+{
+  "title_zh": "面向模态缺失与观测退化的视觉—触觉—运动状态融合操作识别——基于 FreeTacMan 的实验研究",
+  "title_en": "Quality-Aware Visual–Tactile–State Fusion for Manipulation Recognition under Missing and Degraded Observations",
+  "course_name": "多传感器课程",
+  "team_size_planned": 4,
+  "authors": [
+    {"order": 1, "name": null, "name_confirmed": false, "name_status": "Not supplied in the current task", "student_id": null, "affiliation": null, "verified_contribution": null},
+    {"order": 2, "name": null, "student_id": null, "affiliation": null, "verified_contribution": null},
+    {"order": 3, "name": null, "student_id": null, "affiliation": null, "verified_contribution": null},
+    {"order": 4, "name": null, "student_id": null, "affiliation": null, "verified_contribution": null}
+  ],
+  "metadata_status": "The user is first author. Names, student identifiers, affiliation and actual contributions have not been supplied. Do not invent these fields.",
+  "repository_url": "https://github.com/Yveline-Chen/freetacman-multisensor-fusion",
+  "course_submission_filename_rule": null,
+  "internal_delivery_date": "2026-11-28",
+  "submission_buffer_date": "2026-11-29"
+}

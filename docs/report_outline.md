@@ -4,9 +4,9 @@ This outline is a writing plan, not a results draft. Fill result-dependent conte
 
 ## 1. Editable author metadata
 
-The user is first author; **陈亿林** is a proposed name from prior project context, not independently confirmed in the current task. The other three names, affiliations, student IDs, course code and verified contributions have not been supplied. Keep these statuses in the canonical `configs/submission_metadata.json`. Do not write fictional names or claim that a planned division of labor occurred. A suitable report note is: “The first-author name remains to be confirmed; remaining team metadata and verified individual contributions are to be completed by the authors.” Remove that administrative note only after the metadata is supplied.
+The user is first author. All four names, affiliations, student IDs, course code and verified contributions have not been supplied. Keep these fields empty in the canonical `configs/submission_metadata.json` until supplied. Do not write fictional names or claim that a planned division of labor occurred. A suitable report note is: “Author identities and verified individual contributions are to be completed by the project team before course submission.” Remove that administrative note only after the metadata is supplied.
 
-Until names are confirmed, use **Course project team** and **Author metadata to be completed** in the report author block, and **课程项目汇报** on the deck cover. The unverified proposed name stays only in metadata. The report may use English prose with a Chinese author-name glyph block when confirmed names are supplied. The 12-slide presentation is in Chinese. A concise English report title is **Quality-Aware Visual–Tactile–State Fusion for Manipulation Recognition under Missing and Degraded Observations**; use the Chinese project title in the deck.
+Until names are supplied, use **Course project team** and **Author metadata to be completed** in the report author block, and **课程项目汇报** on the deck cover. The report may use English prose with a Chinese author-name glyph block when names are supplied. The 12-slide presentation is in Chinese. A concise English report title is **Quality-Aware Visual–Tactile–State Fusion for Manipulation Recognition under Missing and Degraded Observations**; use the Chinese project title in the deck.
 
 ## 2. IEEE report: target 8–9 pages
 

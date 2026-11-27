@@ -16,10 +16,9 @@
     "affiliation": null,
     "course": "多传感器课程",
     "verified_contributions": null,
-    "note": "用户为第一作者；未经确认的拟填姓名仅保存在元数据，封面使用课程项目汇报。其余成员姓名与实际贡献尚未提供。",
+    "note": "用户为第一作者；四位成员姓名、学号、单位与实际贡献均未提供，元数据留空，封面使用课程项目汇报。",
     "first_author_confirmed": false,
-    "first_author_status": "proposed from prior project context; not independently confirmed in the current task",
-    "proposed_name_unverified": "陈亿林"
+    "first_author_status": "name not supplied in the current task"
   },
   "style": {
     "font": "Noto Sans CJK SC",

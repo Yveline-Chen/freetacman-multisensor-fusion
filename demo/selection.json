@@ -1,0 +1,101 @@
+{
+  "created_at_utc": "2026-11-27T10:37:58.761403+00:00",
+  "selection_rule": "For each class in the fixed label order, select its first test row in the frozen clean-feature cache order; no predictions enter selection.",
+  "prediction_independent": true,
+  "source_feature_path": "data/features/clean.npz",
+  "source_feature_sha256": "a3243932c8eae47045555113f33087e47df3fd64a7164053f69a876c6a520e5c",
+  "split_sha256": "ddf3d50bc2567347ef4aace1ae26b6767dcbd66eb7a199d5ff2eeabcb8e87e3d",
+  "dataset_revision": "030316fb41d6fa1e58cccb4bbe0f6fddbb932671",
+  "labels": [
+    "UsbPlug",
+    "PullDrawer",
+    "PourWater",
+    "Stir",
+    "WipeBoard",
+    "Hammer",
+    "Unzip",
+    "SqueezeToothpaste"
+  ],
+  "rows": [
+    {
+      "demo_id": "UsbPlug_76",
+      "label": 0,
+      "class": "UsbPlug",
+      "split": "test",
+      "source_cache_row_zero_based": 68,
+      "source_signature": "855d8f55c5fb1ed218a69bc1eaf1e079e694076cdab7cd6c3e7cd4d7e9110db6"
+    },
+    {
+      "demo_id": "PullDrawer_8",
+      "label": 1,
+      "class": "PullDrawer",
+      "split": "test",
+      "source_cache_row_zero_based": 148,
+      "source_signature": "19161feb37cc26522527ef24793d78cf90f0221801ab3dc710937254cba20827"
+    },
+    {
+      "demo_id": "PourWater_9",
+      "label": 2,
+      "class": "PourWater",
+      "split": "test",
+      "source_cache_row_zero_based": 228,
+      "source_signature": "73c9bb6b48965dcea139714cd2206411998e59eafe64d75b2e57380adfc011ce"
+    },
+    {
+      "demo_id": "Stir_14",
+      "label": 3,
+      "class": "Stir",
+      "split": "test",
+      "source_cache_row_zero_based": 308,
+      "source_signature": "4db14428c47864a1abfca25b3701700b2bcd100a28f8ba846055442eeae8b4b5"
+    },
+    {
+      "demo_id": "WipeBoard_33",
+      "label": 4,
+      "class": "WipeBoard",
+      "split": "test",
+      "source_cache_row_zero_based": 388,
+      "source_signature": "0b253b8b0e0ff7806889a173f7d9d4eb16255cf2b28f060c008314167ef86738"
+    },
+    {
+      "demo_id": "Hammer_3",
+      "label": 5,
+      "class": "Hammer",
+      "split": "test",
+      "source_cache_row_zero_based": 468,
+      "source_signature": "366a06b5b23505ee118b59a503173921b971239ab52ede48ca5d72da12f88678"
+    },
+    {
+      "demo_id": "Unzip_2",
+      "label": 6,
+      "class": "Unzip",
+      "split": "test",
+      "source_cache_row_zero_based": 548,
+      "source_signature": "18efa46a0a1d9a13c4dae8eb8c75ee0b6189a534e9b73a8dd77a070890821edb"
+    },
+    {
+      "demo_id": "SqueezeToothpaste_8",
+      "label": 7,
+      "class": "SqueezeToothpaste",
+      "split": "test",
+      "source_cache_row_zero_based": 628,
+      "source_signature": "1a2c0523ea501e66514af46d4cdf63a45f9099eee42a107b1bc835aad3cb7cb7"
+    }
+  ],
+  "demo_feature": {
+    "path": "demo/clean.npz",
+    "bytes": 672082,
+    "sha256": "95205b005aed2a0f874992a5e165b3413415e227125133435ed90103ece96ceb"
+  },
+  "checkpoint": {
+    "path": "demo/gated_seed42.pt",
+    "bytes": 3754243,
+    "sha256": "b72bac229f0bafd145fad4b1c7446c8e3d0e4246657d38c55b3a974dea6e0333"
+  },
+  "original_checkpoint": {
+    "path": "results/runs/gated/seed_42/best.pt",
+    "bytes": 3754243,
+    "sha256": "b72bac229f0bafd145fad4b1c7446c8e3d0e4246657d38c55b3a974dea6e0333"
+  },
+  "interpretation": "Eight deterministic real held-out examples for cached-feature inference. They are not an independent evaluation or a representative success-rate sample. Raw sensor data and the image encoder are not bundled."
+}

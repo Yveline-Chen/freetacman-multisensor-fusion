@@ -1,0 +1,90 @@
+\begin{table}[!t]\centering\small
+\caption{Main results (\%, mean $\pm$ sample SD over three seeds). $R$ requires all 18 degraded conditions; unimodal coverage is incomplete.}\label{tab:main}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lccc}\toprule
+Method & Accuracy & Macro-F1 & Balanced $R$\\\midrule
+V-only & $100.00 \pm 0.00$ & $100.00 \pm 0.00$ & N/A \\
+T-only & $99.31 \pm 0.60$ & $99.30 \pm 0.60$ & N/A \\
+S-only & $97.92 \pm 0.00$ & $97.91 \pm 0.00$ & N/A \\
+Late Fusion & $100.00 \pm 0.00$ & $100.00 \pm 0.00$ & $99.85 \pm 0.03$ \\
+Concat & $100.00 \pm 0.00$ & $100.00 \pm 0.00$ & $92.67 \pm 1.07$ \\
+EmbraceNet & $100.00 \pm 0.00$ & $100.00 \pm 0.00$ & $93.39 \pm 2.06$ \\
+Quality gate & $100.00 \pm 0.00$ & $100.00 \pm 0.00$ & $94.26 \pm 0.86$ \\
+\bottomrule\end{tabular}\end{table}
+\begin{table*}[!t]\centering\small
+\caption{Missing-modality Macro-F1 (\%). Column letters denote \textnormal{available} inputs. The full gate's S-only result is the main failure despite correct masking.}\label{tab:missing}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lccccccc}\toprule
+Method & VTS & VT & VS & TS & V & T & S\\\midrule
+Late Fusion & $100.00 \pm 0.00$ & $100.00 \pm 0.00$ & $100.00 \pm 0.00$ & $100.00 \pm 0.00$ & $100.00 \pm 0.00$ & $99.30 \pm 0.60$ & $97.91 \pm 0.00$ \\
+Concat & $100.00 \pm 0.00$ & $100.00 \pm 0.00$ & $100.00 \pm 0.00$ & $84.56 \pm 8.28$ & $100.00 \pm 0.00$ & $53.54 \pm 6.72$ & $42.71 \pm 17.49$ \\
+EmbraceNet & $100.00 \pm 0.00$ & $99.65 \pm 0.60$ & $99.65 \pm 0.60$ & $91.23 \pm 7.43$ & $100.00 \pm 0.00$ & $73.63 \pm 4.58$ & $42.35 \pm 13.09$ \\
+Quality gate & $100.00 \pm 0.00$ & $100.00 \pm 0.00$ & $100.00 \pm 0.00$ & $89.20 \pm 0.21$ & $100.00 \pm 0.00$ & $83.63 \pm 1.19$ & $37.81 \pm 14.13$ \\
+\bottomrule\end{tabular}\end{table*}
+
+\subsection{Clean recognition and the appearance ceiling}
+Table~\ref{tab:main} shows 100\% clean Accuracy and Macro-F1 for V-only and all four main fusion methods. T-only reaches 99.30\% F1 and S-only 97.91\%; the clean comparison therefore establishes no improvement over V-only. The separately retrained first-frame visual diagnostic reaches 99.65$\pm$0.60\% F1 (99.65$\pm$0.60\% accuracy). Much of this demonstration split can be recognized from initial appearance; high scores do not prove contact or temporal reasoning.
+
+\subsection{Missing inputs determine the robustness ranking}
+Late Fusion achieves 99.85$\pm$0.03\% balanced robustness, above the gate's 94.26$\pm$0.86\%, EmbraceNet's 93.39$\pm$2.06\% and Concat's 92.67$\pm$1.07\%. Missing/noise/occlusion family means are 99.54/100/100\% for Late Fusion and 85.11/99.37/98.30\% for the gate. Thus missingness, rather than the single-stream pixel tests, dominates the gap.
+
+Table~\ref{tab:missing} exposes the failure: the gate obtains 37.81$\pm$14.13\% with only S, versus 97.91\% for S-only and Late Fusion. It also loses 16.37 points when only T remains. Its missing weights are nevertheless exactly zero and its S-only weight exactly one. The problem is not mask normalization. Training dropped exactly one of three modalities and never exposed one-modality inputs; a representation/classifier learned mainly in mixtures need not behave like a separately trained unimodal model. This is a plausible explanation, not a tested causal attribution.
+
+\begin{figure*}[!t]\centering\includegraphics[width=0.96\textwidth]{pixel_robustness.pdf}
+\caption{Pixel-degradation curves, three-seed mean$\pm$sample SD. V or both T views are corrupted before encoding. Healthy modalities remain available. Full condition results, including unimodal N/A cells, are archived.}\label{fig:pixel}\end{figure*}
+
+\subsection{Pixel and combined degradations}
+At V occlusion 50\%, V-only falls to 38.83$\pm$2.58\% F1; the gate retains 93.29$\pm$3.30\%, and Late Fusion 100\% (Fig.~\ref{fig:pixel}). T-only reaches 13.52$\pm$4.12\% at T noise 0.10 and 23.62$\pm$9.19\% at T occlusion 50\%. Other modalities compensate: the gate and Late Fusion remain at 100\% on both conditions. These comparisons support complementary sensing, not superiority of the gate over every fusion baseline.
+\begin{table}[!t]\centering\small
+\caption{Combined-degradation Macro-F1 (\%). A: V occlusion 30\% with S absent. B: V absent with T noise 0.05.}\label{tab:combined}
+\begin{tabular}{lcc}\toprule Method & A & B\\\midrule
+Late Fusion & $99.65 \pm 0.60$ & $98.96 \pm 1.04$ \\
+Concat & $93.23 \pm 5.34$ & $60.28 \pm 14.09$ \\
+EmbraceNet & $94.72 \pm 2.79$ & $66.24 \pm 8.96$ \\
+Quality gate & $97.21 \pm 0.60$ & $54.29 \pm 17.14$ \\
+\bottomrule\end{tabular}\end{table}
+
+Combined degradation is harder (Table~\ref{tab:combined}). Removing V while adding T noise 0.05 reduces gate F1 to 54.29$\pm$17.14\%, while Late Fusion retains 98.96$\pm$1.04\%. In contrast, V occlusion 30\% with S absent leaves the gate at 97.21\%. Availability masks alone therefore do not guarantee robust use of degraded remaining sensors.
+
+\begin{figure*}[!t]\centering\includegraphics[width=\textwidth]{report_temporal.pdf}
+\caption{Tactile-relative offsets and window controls, always 12 steps. Left: four fusion methods. Right: selected common-window controls and the independently trained T-only model on the shifted tactile window. Offsets denote progress samples, not milliseconds.}\label{fig:temporal}\end{figure*}
+
+\subsection{Temporal offsets require content controls}
+Gate, Concat and Late Fusion stay at 100\% for all relative offsets; EmbraceNet varies from 98.95 to 99.30\% (Fig.~\ref{fig:temporal}). This limited sensitivity is not evidence of exact synchronization. Moving all modalities together gives gate 98.26\% at offsets$-2,-1$ versus 100\% at 0; the T-only shifted-window control ranges 91.86--99.65\% with 97.88\% at 0. Changes in the selected event content can therefore exceed the measured effect of relative alignment on this easy recognition split.
+\begin{table*}[!t]\centering\small
+\caption{Retrained ablations (Macro-F1\%). All have 100\% clean F1. V+T lacks S-only coverage, so its full balanced score is N/A rather than an incomparable partial average.}\label{tab:ablation}
+\begin{tabular}{lcccc}\toprule Variant & Balanced $R$ & S-only & V occlusion 50\% & V absent + T noise 0.05\\\midrule
+Quality gate & $94.26 \pm 0.86$ & $37.81 \pm 14.13$ & $93.29 \pm 3.30$ & $54.29 \pm 17.14$ \\
+Equal features & $94.76 \pm 1.35$ & $41.64 \pm 8.66$ & $96.86 \pm 2.10$ & $69.10 \pm 8.56$ \\
+Gate, no quality & $92.98 \pm 1.92$ & $32.41 \pm 6.51$ & $88.76 \pm 4.53$ & $50.19 \pm 5.78$ \\
+Gate, no dropout & $93.30 \pm 0.96$ & $31.82 \pm 15.42$ & $94.04 \pm 4.78$ & $37.52 \pm 10.88$ \\
+V+T retrained & N/A & N/A & $87.45 \pm 5.13$ & $35.52 \pm 12.60$ \\
+\bottomrule\end{tabular}\end{table*}
+
+\subsection{Ablations provide mixed evidence}
+Explicit quality improves mean balanced F1 by 1.28 points over the quality-free gate, and modality dropout by 0.96 points over no dropout. Neither establishes statistical significance from three seeds. Equal feature weighting reaches 94.76\%, exceeding the full gate by 0.50 points (Table~\ref{tab:ablation}); dynamic weighting is not uniformly beneficial. Removing S and retraining lowers V-occlusion 50\% F1 from 93.29 to 87.45\% and combined-B F1 from 54.29 to 35.52\%. State can help in mixtures even though the full gate's S-only generalization is poor.
+
+\begin{figure*}[!t]\centering\includegraphics[width=\textwidth]{report_diagnostics.pdf}
+\caption{Left: gate confusion matrix with only S, seed 42; the clean gate matrix has 12 correct examples per class and no off-diagonal entries. Right: gate weights averaged over test sequences and three seeds, illustrating responses rather than calibrated reliability.}\label{fig:diagnostics}\end{figure*}
+
+\subsection{Weights and selected successes/failures}
+Mean V weight falls from 0.437 clean to 0.219 under V occlusion 50\%; mean T weight falls from 0.369 to 0.176 under T noise 0.10 (Fig.~\ref{fig:diagnostics}). Such responses do not guarantee correct decisions. Three distinct seed 42 cases follow rules declared before formal aggregation; they are descriptive, not success-rate estimates.
+
+For \texttt{SqueezeToothpaste\_143}, occlusion 50\% makes V-only predict WipeBoard, while the gate remains correct with true-class probability 0.765; its V/T weights change 0.473/0.413 to 0.099/0.716. Across all 96 seed 42 examples in this condition, the gate is correct on 93 and V-only on 43; 51 are gate-correct/V-wrong, but one reverses that pattern.
+
+Two failures delimit this benefit. For \texttt{SqueezeToothpaste\_92}, the same occlusion makes the gate predict Stir: true-class probability falls 0.816 to 0.223 despite lowering V weight 0.509 to 0.129; Concat remains correct. For \texttt{Unzip\_111}, V absence plus T noise 0.05 produces a confident wrong Stir prediction (0.587), with true-class probability 0.305. These selected errors and the full-population tables prevent a favorable weight trace from being treated as causal or reliable evidence by itself.
+\begin{table*}[!t]\centering\small
+\caption{CPU efficiency. Full/cached latencies use batch 1 (ms/demo); full median/p95 starts from already decoded sampled frames. Isolated fusion is batch 32 amortized ms/demo and is not a batch 1 latency. Train time is mean$\pm$SD seconds; Late sums its three reused branches.}\label{tab:efficiency}
+\begin{tabular}{lrrrrrr}\toprule
+Method & Trainable k & Total M & Train s & Full median/p95 & Cached B1 & Fusion B32\\\midrule
+V-only & 166.0 & 11.343 & $2.09\pm0.21$ & 175.08/218.81 & 0.523 & 0.0038 \\
+T-only & 231.6 & 11.408 & $2.61\pm0.05$ & 342.27/470.64 & 0.522 & 0.0047 \\
+S-only & 101.4 & 0.101 & $3.79\pm0.60$ & 0.74/0.83 & 0.449 & 0.0030 \\
+Late Fusion & 499.0 & 11.675 & $8.49\pm0.52$ & 418.09/518.61 & 2.224 & 0.0003 \\
+Concat & 350.6 & 11.527 & $3.12\pm0.62$ & 398.35/491.77 & 0.706 & 0.0158 \\
+EmbraceNet & 298.8 & 11.475 & $3.42\pm0.45$ & 451.62/517.98 & 0.955 & 0.0841 \\
+Quality gate & 307.4 & 11.484 & $2.90\pm0.26$ & 427.78/522.58 & 0.743 & 0.0132 \\
+\bottomrule\end{tabular}\end{table*}
+
+\subsection{Efficiency and reproducibility cost}
+Table~\ref{tab:efficiency} separates inference boundaries. The gate has 307,401 trainable and 11,483,913 unique total parameters, counting the frozen encoder once. Batch 1 sampled-frame inference takes 427.78 ms median (522.58 ms p95), versus 0.743 ms for prepared cached tensors. Late Fusion uses more trainable parameters and a 2.224 ms cached classifier, yet 418.09 ms full median; image encoding dominates and small full-pipeline differences should not be overinterpreted.
+
+The clean feature cache costs 178.94 s; all 13 caches cost 1610.56 s (26.84 min) at six threads. Fusion training then takes only a few seconds per seed. Every training run records the same 725.6 MiB process-lifetime RSS high-water mark, inherited from shared caches and earlier runs; this is not isolated per-model peak memory. GPU peak memory is N/A. Full latency starts after video decoding, temporal sampling and relative-pose conversion, so it must not be described as end-to-end camera latency.

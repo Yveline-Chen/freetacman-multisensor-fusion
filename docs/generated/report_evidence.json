@@ -1,0 +1,24 @@
+{
+  "sources_sha256": {
+    "results/evaluation/aggregate.json": "66bf312ec602e141e2c037e3e80da6b35bcd656b93fb7c5126ddbfa2feeb15c8",
+    "results/first_frame_diagnostic/aggregate.json": "84b26b0a3f9f9cc8e2b3de3b84b1b32fa37af732c8dd30dec07dac1ccbfc9c8e",
+    "results/efficiency.json": "aa4e4f4baa6642399c966500be44168a36735f6843c53fe3ed2852a30d340ae9",
+    "results/evaluation/cached_efficiency.json": "00e2c26360993a19b72b658e0ab70d9125d4d295aeb7c5965be75a03ddc88fa8",
+    "results/cases.json": "5d992d535e4285c0dfda1910aeff369999353ac5d88be2f8cd30612becab5793",
+    "manifests/audit.json": "4a66fe03bd710a446b567f5c5569bc33a9f5c7c50d809e34396b1e9f111fa4c0",
+    "results/validation/formal_output_audit.json": "edafb009c81beaeea8d99996367e0aff3303b927c0b7e786027e3ef840ed188c",
+    "data/features/extraction.json": "932e2cc101d323cb0da7946ba52d77449809ff5d69cd1ff0754ac297e6dff287"
+  },
+  "unit": "Percent unless time or parameter units are specified",
+  "first_frame_macro_f1": {
+    "mean": 0.9965217391304347,
+    "sample_std": 0.006024524548065677,
+    "n": 3
+  },
+  "extraction_seconds": 1610.559921806002,
+  "process_lifetime_peak_rss_mb_range": [
+    725.64453125,
+    725.64453125
+  ],
+  "no_new_model_fitting": true
+}

@@ -52,7 +52,7 @@ GitHub：<https://github.com/Yveline-Chen/freetacman-multisensor-fusion>
 
 ## 快速演示
 
-运行环境实测为 Python 3.12、PyTorch 2.8.0 CPU、TorchVision 0.23.0。项目也支持可用的 CUDA 设备，但本次所有报告数字来自 CPU。
+运行环境实测为 Python 3.12、PyTorch 2.8.0 CPU、TorchVision 0.23.0。项目也支持可用的 CUDA 设备，但本次实验结果来自 CPU。
 
 ```bash
 python3.12 -m venv .venv
@@ -78,7 +78,7 @@ python scripts/demo.py --sample data/samples/UsbPlug_13.npz
 
 ## 完整复现
 
-所有命令从仓库根目录运行。先保留提交的冻结清单，直接执行下载；不要重新随机划分。数据准备、缓存与已完成训练都支持身份校验后的复用。建议预留至少 12 GB 可用磁盘。
+所有命令从仓库根目录运行。先保留仓库提供的冻结清单，直接执行下载；不要重新随机划分。数据准备、缓存与已完成训练都支持身份校验后的复用。建议预留至少 12 GB 可用磁盘。
 
 ```bash
 # 1. 下载指定 640 条示范、验证源文件哈希，生成224px的16点采样。
@@ -99,7 +99,7 @@ python scripts/train.py --methods v_first_frame --seeds 42 43 44 --threads 2
 python scripts/evaluate.py --methods all --seeds 42 43 44 --threads 2
 python scripts/evaluate.py --methods v_first_frame --seeds 42 43 44 --conditions clean --output results/first_frame_diagnostic --threads 2
 
-# 6. 独立的批量一完整推理计时与论文图表。
+# 6. 独立的批量一完整推理计时与实验图表。
 python scripts/benchmark_pipeline.py --threads 2
 python scripts/plot_setup.py
 python scripts/plot_results.py
@@ -153,20 +153,16 @@ python -m pytest -q
 | `results/runs/` | 配置、选定权重、逐轮日志、验证预测 |
 | `results/evaluation/` | 每条件每种子预测、指标及汇总 |
 | `results/first_frame_diagnostic/` | 独立首帧诊断 |
-| `artifacts/figures/` | 由结果自动生成的论文图表与展示数据 |
-| `docs/report.tex` | IEEE Conference 10pt 双栏报告源文件 |
+| `artifacts/figures/` | 由结果自动生成的实验图表与展示数据 |
 | `docs/references.bib` | 数据、模型与实现来源 |
 | `third_party/embracenet/` | 官方模块、MIT 许可及固定版本凭证 |
-| `third_party/ieee_template/` | 官方 IEEEtran 类、参考文献样式和来源 |
 | `demo/` | 小规模真实特征和已训练门控权重 |
 
-原始 MP4/CSV 和大体积中间缓存通过固定下载清单复现，不放入 GitHub。仓库保留实验代码、数据清单、图表、演示、日志、预测和权重；个人技术报告、PPT 和预览文件单独交付。运行 `scripts/unpack_evidence.py` 可从证据分卷恢复实验目录，文件哈希由仓库清单校验。
+原始 MP4/CSV 和大体积中间缓存通过固定下载清单复现，不放入 GitHub。仓库保留实验代码、数据清单、图表、演示、日志、预测和权重。运行 `scripts/unpack_evidence.py` 可从证据分卷恢复实验目录，文件哈希由仓库清单校验。
 
-## 仓库材料与完整性核验
+## 实验文件与完整性核验
 
-`dist/freetacman-fusion-source.zip` 保存代码、固定清单、现有文档源文件和实验图表；根目录的 `evidence_part_*.zip` 保存完整训练与测试证据。证据分卷只包含 `results/` 下的 2,742 个实验文件，保留原有 36 个检查点、1,221 组主评测和 3 组诊断预测。
-
-个人报告、演示文稿、预览和包含这些材料的提交包不再作为当前仓库文件发布。`delivery/`、`docs/build/`、提取后的报告正文、编译记录以及个人提交 ZIP 都不进入 GitHub 打包目录。现有实验代码、协议、图表和通用报告源文件仍用于复现；个人署名、学号和修改后的交付材料应保存在单独的私有副本中。
+`dist/freetacman-fusion-source.zip` 保存代码、固定清单、文档和实验图表；根目录的 `evidence_part_*.zip` 保存完整训练与测试证据。证据分卷包含 `results/` 下的 2,742 个实验文件，包括 36 个检查点、1,221 组主评测和 3 组诊断预测。
 
 从 GitHub 下载后，可用 Python 标准库校验证据并恢复目录，无需先安装 PyTorch：
 
@@ -176,29 +172,20 @@ python scripts/unpack_evidence.py
 python scripts/verify_delivery.py --mode files
 ```
 
-`delivery_manifest.json` 的范围标记为 `github_repository`，只要求仓库与实验文件，不要求个人报告或 PPT。详细内容和打包边界见 `docs/delivery.md`。
+`source_manifest.json` 记录源文件快照，`evidence_manifest.json` 记录证据分卷及成员，`delivery_manifest.json` 汇总范围为 `github_repository` 的仓库与实验文件。校验器按路径、字节数和 SHA-256 检查文件完整性。
 
-后续更新仓库时，先恢复实验目录，再使用专用打包入口生成一个空的上传目录：
+更新仓库快照时，先恢复实验目录，再生成独立的上传目录：
 
 ```bash
 python scripts/package_delivery.py github --output dist/github
 ```
 
-只上传该目录中的文件，并按同级生成的 `github_upload_manifest.json` 核对路径与哈希。打包器排除个人交付文件及报告构建目录，并拒绝包含已填写作者信息的 `configs/submission_metadata.json`。版本库中的该文件保留为空白模板；填写后的个人信息应放在私有副本中。`.gitignore` 不能控制手动网页上传的文件，因此网页上传也应使用这个专用目录。
-
-报告构建命令可在私有工作副本中运行，需要 XeLaTeX、BibTeX 和 Poppler；生成的文件不作为仓库上传内容：
-
-```bash
-python scripts/build_report.py --output delivery/FreeTacMan_Multisensor_Report.pdf
-```
-
-本次清理只更新当前分支文件，保留 Git 提交历史。仓库可见性由所有者设置，本项目说明不把可见性当作个人交付文件的保护措施。
+上传该目录中的文件，并按同级生成的 `github_upload_manifest.json` 核对路径与哈希。
 
 ## 引用与第三方来源
 
 - FreeTacMan：<https://arxiv.org/abs/2506.01941>，官方项目 <https://opendrivelab.com/FreeTacMan/>。
 - EmbraceNet：<https://doi.org/10.1016/j.inffus.2019.02.010>，官方实现 <https://github.com/idearibosome/embracenet>，固定 commit `c61b63dadc6fc8d719bb77475f4734f62697144e`。
 - TorchVision ResNet18：<https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html>。
-- IEEE 官方模板入口：<https://www.ieee.org/conferences/publishing/templates.html>，仓库内保留实际采用的 IEEEtran 1.8b 来源与许可。
 
 详细来源、适配范围和许可在 `docs/third_party_sources.md`。本项目复现的是官方 EmbraceNet 融合模块在新数据任务上的适配，不声称复现原论文的原始数据集分数。

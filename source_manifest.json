@@ -1,7 +1,7 @@
 {
   "format_version": 1,
-  "frozen_at_utc": "2026-11-29T14:28:12.092068+00:00",
-  "source_snapshot_sha256": "ac6292c61d48b7c1bcba01af650ad7137d15e2563777a0189deef56920aae930",
+  "frozen_at_utc": "2026-11-29T15:09:22.292827+00:00",
+  "source_snapshot_sha256": "7f8c69d3329f803d78f211b137aa30bda0f84c496f05166428be2206ed190f0d",
   "files": [
     {
       "path": ".gitignore",
@@ -10,8 +10,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 15033,
-      "sha256": "17cd38e5659ace4779700389cb6ce5ead998507f0a13c4bebb51da958ac3ed2f"
+      "bytes": 13537,
+      "sha256": "99dae1f5c79dcd96b08162f2c98317812c8ee7a560e8a677ddd31d3bbf6c0c1c"
     },
     {
       "path": "artifacts/camera_identity_pilot.jpg",

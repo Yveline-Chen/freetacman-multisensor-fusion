@@ -1,10 +1,10 @@
 {
   "format_version": 1,
-  "frozen_at_utc": "2026-11-29T14:28:12.641747+00:00",
+  "frozen_at_utc": "2026-11-29T15:09:54.743807+00:00",
   "project": "FreeTacMan multisensor fusion",
   "scope": "github_repository",
   "archive_prefix": "freetacman-fusion/",
-  "source_snapshot_sha256": "ac6292c61d48b7c1bcba01af650ad7137d15e2563777a0189deef56920aae930",
+  "source_snapshot_sha256": "7f8c69d3329f803d78f211b137aa30bda0f84c496f05166428be2206ed190f0d",
   "counts": {
     "checkpoints": 36,
     "formal_prediction_pairs": 1221,
@@ -28,8 +28,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 15033,
-      "sha256": "17cd38e5659ace4779700389cb6ce5ead998507f0a13c4bebb51da958ac3ed2f"
+      "bytes": 13537,
+      "sha256": "99dae1f5c79dcd96b08162f2c98317812c8ee7a560e8a677ddd31d3bbf6c0c1c"
     },
     {
       "path": "artifacts/camera_identity_pilot.jpg",
@@ -14379,7 +14379,7 @@
     {
       "path": "source_manifest.json",
       "bytes": 26030,
-      "sha256": "00feeeaf71c8aaac186b7d1756c37b88a0c439aa706de0194759d4bea1ec58a4"
+      "sha256": "f5b0594f17ee1817ec4d66740a8a69fec13e261f2e23989841f12de657fcb4f1"
     },
     {
       "path": "src/freetacman_fusion/__init__.py",
@@ -14493,7 +14493,7 @@
     }
   ],
   "total_files_without_this_manifest": 2894,
-  "total_uncompressed_bytes_without_this_manifest": 216887207,
+  "total_uncompressed_bytes_without_this_manifest": 216885711,
   "excluded": {
     "personal_deliverables": "Reports, presentations and previews are kept separately; delivery/ is not included.",
     "report_builds": "docs/build/ and docs/build_probe/ are excluded, including extracted report text and build records.",

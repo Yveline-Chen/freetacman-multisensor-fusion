@@ -1,9 +1,10 @@
 {
   "format_version": 1,
-  "frozen_at_utc": "2026-11-27T11:05:54.067489+00:00",
-  "project": "FreeTacMan multisensor fusion coursework",
+  "frozen_at_utc": "2026-11-29T14:28:12.641747+00:00",
+  "project": "FreeTacMan multisensor fusion",
+  "scope": "github_repository",
   "archive_prefix": "freetacman-fusion/",
-  "source_snapshot_sha256": "27aa281a82a36ed8f1bc0327d3e10fc701f4569ef382cc71f989f12fee25efcf",
+  "source_snapshot_sha256": "ac6292c61d48b7c1bcba01af650ad7137d15e2563777a0189deef56920aae930",
   "counts": {
     "checkpoints": 36,
     "formal_prediction_pairs": 1221,
@@ -18,20 +19,17 @@
       "third_party/embracenet/embracenet_pytorch/embracenet.py": "8b3414181bd77cf37bb2f5b39d43bb2ce6cbd73bcf5afa8dbccb6b4e1d11df05"
     }
   },
-  "required_deliverables": {
-    "report": "delivery/FreeTacMan_Multisensor_Report.pdf",
-    "presentation": "delivery/FreeTacMan_Multisensor_Presentation.pptx"
-  },
+  "required_deliverables": {},
   "files": [
     {
       "path": ".gitignore",
-      "bytes": 208,
-      "sha256": "ec436c740410d93d606de9b928975415eae90d42c9696250f5644a9809ec2358"
+      "bytes": 408,
+      "sha256": "f0c9f96e5559d0bdcb98550310a7d3581097b3632edd1b536b94e72756c5f27a"
     },
     {
       "path": "README.md",
-      "bytes": 14925,
-      "sha256": "f39374a4eb4c958d7ec7e3f4c8224f81995a5ea1d6a59d5535d4d142bc6525bf"
+      "bytes": 15033,
+      "sha256": "17cd38e5659ace4779700389cb6ce5ead998507f0a13c4bebb51da958ac3ed2f"
     },
     {
       "path": "artifacts/camera_identity_pilot.jpg",
@@ -399,21 +397,6 @@
       "sha256": "54ce6244949d21f0537b2d18ed703a15879b533afedf892887656e438a1fc2a3"
     },
     {
-      "path": "delivery/FreeTacMan_Multisensor_Presentation.pdf",
-      "bytes": 4840788,
-      "sha256": "493ce6c01bd2acfbddb7a63443f17d660518f976f519090d51ffc2fa299475a4"
-    },
-    {
-      "path": "delivery/FreeTacMan_Multisensor_Presentation.pptx",
-      "bytes": 554390,
-      "sha256": "4be8ef0e654f04c91b61effb85426ea24847c1a62ee6cbbfe7d283c9690299e3"
-    },
-    {
-      "path": "delivery/FreeTacMan_Multisensor_Report.pdf",
-      "bytes": 689773,
-      "sha256": "364ba09716e73becd7cb17c7a5e58445d6256b1adb352fdf7c3d2795cef823c9"
-    },
-    {
       "path": "demo/clean.npz",
       "bytes": 672082,
       "sha256": "95205b005aed2a0f874992a5e165b3413415e227125133435ed90103ece96ceb"
@@ -444,89 +427,14 @@
       "sha256": "59bb9e518fd9dbf012bccfb435002a9d0b344d107556aecd555caddbc591b925"
     },
     {
-      "path": "docs/build/build_receipt.json",
-      "bytes": 381,
-      "sha256": "4588a0b91ae87683fcaefcecb2a551f02e87b66e91db5639c5a04125945f1501"
-    },
-    {
-      "path": "docs/build/build_step_1.log",
-      "bytes": 9959,
-      "sha256": "c0c68cc8fe1a0c953d4becc184d359066e4faa46ab8e46d2753bb7c3610f4f02"
-    },
-    {
-      "path": "docs/build/build_step_2.log",
-      "bytes": 351,
-      "sha256": "a4947659ff96b9819df5decf23c1f0602e25eb56fd7b707aa8754bb3154c77d6"
-    },
-    {
-      "path": "docs/build/build_step_3.log",
-      "bytes": 9959,
-      "sha256": "c0c68cc8fe1a0c953d4becc184d359066e4faa46ab8e46d2753bb7c3610f4f02"
-    },
-    {
-      "path": "docs/build/build_step_4.log",
-      "bytes": 9959,
-      "sha256": "c0c68cc8fe1a0c953d4becc184d359066e4faa46ab8e46d2753bb7c3610f4f02"
-    },
-    {
-      "path": "docs/build/compile_stdout.log",
-      "bytes": 10205,
-      "sha256": "6db7404e1566c7ad3a5ba355548c259d8ac60de6887f618e9c9a27594f079d9e"
-    },
-    {
-      "path": "docs/build/report.aux",
-      "bytes": 11877,
-      "sha256": "4b813d725c473c98a5d4fd34e8a3479c24be1a6111444a8257129dc9916f8aa0"
-    },
-    {
-      "path": "docs/build/report.bbl",
-      "bytes": 3779,
-      "sha256": "20338984ca5a43a3843a70f4af801bc22c5ef15169d794d3d8ae3be37b2fc3e0"
-    },
-    {
-      "path": "docs/build/report.blg",
-      "bytes": 1408,
-      "sha256": "0db30daeb99f56eb949ed383aa6f1245b30d27a2d18098f9a453551b5d6e4ebb"
-    },
-    {
-      "path": "docs/build/report.log",
-      "bytes": 25946,
-      "sha256": "7bac57cae8a313e7d90a045d08b51774b4dcfcf9629ba990250789ab73ba16fe"
-    },
-    {
-      "path": "docs/build/report.out",
-      "bytes": 6662,
-      "sha256": "f5daa1b327f9290ba11d9c2199357da5c81fd7036b48954a70e06cf62e78d18d"
-    },
-    {
-      "path": "docs/build/report.pdf",
-      "bytes": 689773,
-      "sha256": "364ba09716e73becd7cb17c7a5e58445d6256b1adb352fdf7c3d2795cef823c9"
-    },
-    {
-      "path": "docs/build/report_fonts.txt",
-      "bytes": 2444,
-      "sha256": "f488442d80b5677788d18fa01e2e06b18269ee4f4c000e9f6235a4e6d7ec64b3"
-    },
-    {
-      "path": "docs/build/report_quality_receipt.json",
-      "bytes": 962,
-      "sha256": "1cf25cc54fea88c7c2af1e6971c36a4af86f686fb418d0d229bdf130843a27c2"
-    },
-    {
-      "path": "docs/build/report_text.txt",
-      "bytes": 37858,
-      "sha256": "c8e63aab5854d4102ac474a5d14faf15f4d4a25f6aa7eb71a5fcc7526223db33"
-    },
-    {
       "path": "docs/case_analysis.md",
       "bytes": 8196,
       "sha256": "7f27843a75dab8a137a8c998fccfd9a4acd6d8924f01f01c2999f67fef21ec4e"
     },
     {
       "path": "docs/delivery.md",
-      "bytes": 4993,
-      "sha256": "74f0142412ee31ef3485beae6b2d6ae4e50e78bd58a3eebe934e90d3ee0d1eb2"
+      "bytes": 6396,
+      "sha256": "f5fa7343122e9ceeb78b4d555bba9aede0aac066265205da787e3f9f94a1951f"
     },
     {
       "path": "docs/generated/author_metadata.tex",
@@ -600,8 +508,8 @@
     },
     {
       "path": "evidence_manifest.json",
-      "bytes": 704707,
-      "sha256": "a6971096c2109a48071e362406e69f5d843a6f2731a98e883998561ba4678aab"
+      "bytes": 701889,
+      "sha256": "557389329ff65bbce11ade245e1baba74766363d2168d75b55f1de0cb805ea6a"
     },
     {
       "path": "manifests/audit.json",
@@ -14425,8 +14333,8 @@
     },
     {
       "path": "scripts/package_delivery.py",
-      "bytes": 19021,
-      "sha256": "8fa94c37a76649eb0ca7d23cab6a13a9ba4470c6315aefd20c85637f92a70ca3"
+      "bytes": 26588,
+      "sha256": "22b5c83c97d042046d53b7a21e6202770768899c1aed6b491f08d385a4f2484a"
     },
     {
       "path": "scripts/plot_results.py",
@@ -14465,13 +14373,13 @@
     },
     {
       "path": "scripts/verify_delivery.py",
-      "bytes": 8975,
-      "sha256": "363fbf27e55598c2c0a23297bc6a1766bbafe9a85deddd2c756028228a35f40e"
+      "bytes": 10083,
+      "sha256": "4aa8a7e16ca850bc6f670633b3d001c30cd0d636092f8ad2098ef058bc8a9a0c"
     },
     {
       "path": "source_manifest.json",
-      "bytes": 26122,
-      "sha256": "6af0e12c1dc57ac62f45c69f4de0c4e7502fdf3b98f7d77a8b85c813a6170ea8"
+      "bytes": 26030,
+      "sha256": "00feeeaf71c8aaac186b7d1756c37b88a0c439aa706de0194759d4bea1ec58a4"
     },
     {
       "path": "src/freetacman_fusion/__init__.py",
@@ -14584,19 +14492,18 @@
       "sha256": "cc4fa258aa90115ad6afbd8ca5555f448880b29a971398bf1a20ee5f240b45f7"
     }
   ],
-  "total_files_without_this_manifest": 2912,
-  "total_uncompressed_bytes_without_this_manifest": 223786205,
+  "total_files_without_this_manifest": 2894,
+  "total_uncompressed_bytes_without_this_manifest": 216887207,
   "excluded": {
-    "raw_data": "Reproduce from pinned source URLs and source SHA-256 values in manifests/splits.json; original MP4/CSV files are excluded.",
-    "prepared_samples": "Reproduce with scripts/prepare_data.py prepare; 640 full sampled-image NPZs are excluded.",
-    "feature_cache": "Reproduce with scripts/extract_features.py; only the eight-row real demo and the complete extraction receipt are bundled.",
-    "environment": "Virtual environments, package installations, temporary QA renders, and build runtimes are excluded.",
-    "duplicate_evidence_archives": "Evidence ZIP shards are distributed separately for GitHub. This ZIP contains the complete original evidence directories instead of duplicated shard bytes."
+    "personal_deliverables": "Reports, presentations and previews are kept separately; delivery/ is not included.",
+    "report_builds": "docs/build/ and docs/build_probe/ are excluded, including extracted report text and build records.",
+    "private_submission": "The full personal submission ZIP is not staged for GitHub.",
+    "raw_data_and_caches": "Reproduce from the pinned data manifests and extraction receipt; only the small real demo is included."
   },
   "reproduction": {
+    "verify_repository": "python scripts/verify_delivery.py",
+    "restore_evidence": "python scripts/unpack_evidence.py",
     "verify_extracted": "python scripts/verify_delivery.py --mode files",
-    "demo": "python scripts/demo.py",
-    "vision_missing_demo": "python scripts/demo.py --modalities ts",
-    "results": "See README.md for pinned data download, feature extraction, training, evaluation, and report commands."
+    "demo": "python scripts/demo.py"
   }
 }

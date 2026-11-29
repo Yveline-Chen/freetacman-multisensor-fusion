@@ -160,38 +160,39 @@ python -m pytest -q
 | `third_party/ieee_template/` | 官方 IEEEtran 类、参考文献样式和来源 |
 | `demo/` | 小规模真实特征和已训练门控权重 |
 
-原始 MP4/CSV 和大体积中间缓存通过固定下载清单复现，不放入 GitHub。报告、PPT、全部日志/预测/权重的提交包保存同一版本。若仓库中的证据使用分卷 ZIP，运行 `scripts/unpack_evidence.py` 恢复原目录，完整文件哈希由交付清单校验。
+原始 MP4/CSV 和大体积中间缓存通过固定下载清单复现，不放入 GitHub。仓库保留实验代码、数据清单、图表、演示、日志、预测和权重；个人技术报告、PPT 和预览文件单独交付。运行 `scripts/unpack_evidence.py` 可从证据分卷恢复实验目录，文件哈希由仓库清单校验。
 
-## 提交材料与完整性核验
+## 仓库材料与完整性核验
 
-- `delivery/FreeTacMan_Multisensor_Report.pdf`：IEEE Conference 10pt 双栏英文技术报告。
-- `delivery/FreeTacMan_Multisensor_Presentation.pptx`：12 页中文展示，表格、结构图和曲线可编辑。
-- `delivery/FreeTacMan_Multisensor_Presentation.pdf`：PPT 的固定版面预览。
-- `dist/freetacman-fusion-submission.zip`：完整提交包，直接保留代码、报告、PPT、全部权重和逐样本结果的目录结构。
-- `dist/freetacman-fusion-source.zip`：较小的源码快照；GitHub 根目录的证据分卷提供全部训练与测试证据。
+`dist/freetacman-fusion-source.zip` 保存代码、固定清单、现有文档源文件和实验图表；根目录的 `evidence_part_*.zip` 保存完整训练与测试证据。证据分卷只包含 `results/` 下的 2,742 个实验文件，保留原有 36 个检查点、1,221 组主评测和 3 组诊断预测。
 
-PPT 使用 Noto Sans CJK SC 字体，保留原生文本、六张表格、结构图和三张内嵌数据图表。已检查文件结构、图表与工作簿数据一致性，并逐页查看最终文件的渲染；当前环境没有桌面 PowerPoint 或 Google Slides，未声称完成这两个应用中的打开测试。PDF 预览来自最终 PPTX 的 2 倍分辨率页面渲染，供固定版面展示。
+个人报告、演示文稿、预览和包含这些材料的提交包不再作为当前仓库文件发布。`delivery/`、`docs/build/`、提取后的报告正文、编译记录以及个人提交 ZIP 都不进入 GitHub 打包目录。现有实验代码、协议、图表和通用报告源文件仍用于复现；个人署名、学号和修改后的交付材料应保存在单独的私有副本中。
 
-从 GitHub 下载后，可用 Python 标准库完成证据恢复与校验，无需先安装 PyTorch：
+从 GitHub 下载后，可用 Python 标准库校验证据并恢复目录，无需先安装 PyTorch：
 
 ```bash
+python scripts/verify_delivery.py
 python scripts/unpack_evidence.py
 python scripts/verify_delivery.py --mode files
 ```
 
-完整提交包已经包含展开的证据目录，无需运行分卷恢复。若本地保留原始 ZIP，可以运行以下命令，将 `--submission` 后的参数替换为原始 ZIP 的实际路径：
+`delivery_manifest.json` 的范围标记为 `github_repository`，只要求仓库与实验文件，不要求个人报告或 PPT。详细内容和打包边界见 `docs/delivery.md`。
+
+后续更新仓库时，先恢复实验目录，再使用专用打包入口生成一个空的上传目录：
 
 ```bash
-python scripts/verify_delivery.py --mode submission --submission /path/to/freetacman-fusion-submission.zip
+python scripts/package_delivery.py github --output dist/github
 ```
 
-报告源文件可用包含 XeLaTeX 和 BibTeX 的完整 TeX Live 重建；同时需要 Poppler 的 `pdfinfo` 和 `pdftotext`。构建程序会读取 `configs/submission_metadata.json` 更新作者区：
+只上传该目录中的文件，并按同级生成的 `github_upload_manifest.json` 核对路径与哈希。打包器排除个人交付文件及报告构建目录，并拒绝包含已填写作者信息的 `configs/submission_metadata.json`。版本库中的该文件保留为空白模板；填写后的个人信息应放在私有副本中。`.gitignore` 不能控制手动网页上传的文件，因此网页上传也应使用这个专用目录。
+
+报告构建命令可在私有工作副本中运行，需要 XeLaTeX、BibTeX 和 Poppler；生成的文件不作为仓库上传内容：
 
 ```bash
 python scripts/build_report.py --output delivery/FreeTacMan_Multisensor_Report.pdf
 ```
 
-作者姓名、学号、单位和各成员的实际贡献尚未提供，集中保留在 `configs/submission_metadata.json` 中；报告与 PPT 未虚构署名或分工完成情况。提交前应填写这些个人信息。仓库保持私有，尚未向课程平台提交。
+本次清理只更新当前分支文件，保留 Git 提交历史。仓库可见性由所有者设置，本项目说明不把可见性当作个人交付文件的保护措施。
 
 ## 引用与第三方来源
 

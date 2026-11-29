@@ -8,9 +8,18 @@ data/features/
 data/features_pilot/
 .presentation-build/
 node_modules/
+# Personal reports, presentations and their build products stay outside GitHub.
 delivery/
 docs/build/
 docs/build_probe/
+private/
+docs/private/
+configs/*.local.json
+*.ppt
+*.pptx
+dist/*-submission.zip
+dist/github/
+dist/*_upload_manifest.json
 tmp/
 artifacts/qa/
 .env

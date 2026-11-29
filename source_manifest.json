@@ -1,17 +1,17 @@
 {
   "format_version": 1,
-  "frozen_at_utc": "2026-11-27T11:05:53.456114+00:00",
-  "source_snapshot_sha256": "27aa281a82a36ed8f1bc0327d3e10fc701f4569ef382cc71f989f12fee25efcf",
+  "frozen_at_utc": "2026-11-29T14:28:12.092068+00:00",
+  "source_snapshot_sha256": "ac6292c61d48b7c1bcba01af650ad7137d15e2563777a0189deef56920aae930",
   "files": [
     {
       "path": ".gitignore",
-      "bytes": 208,
-      "sha256": "ec436c740410d93d606de9b928975415eae90d42c9696250f5644a9809ec2358"
+      "bytes": 408,
+      "sha256": "f0c9f96e5559d0bdcb98550310a7d3581097b3632edd1b536b94e72756c5f27a"
     },
     {
       "path": "README.md",
-      "bytes": 14925,
-      "sha256": "f39374a4eb4c958d7ec7e3f4c8224f81995a5ea1d6a59d5535d4d142bc6525bf"
+      "bytes": 15033,
+      "sha256": "17cd38e5659ace4779700389cb6ce5ead998507f0a13c4bebb51da958ac3ed2f"
     },
     {
       "path": "artifacts/camera_identity_pilot.jpg",
@@ -385,8 +385,8 @@
     },
     {
       "path": "docs/delivery.md",
-      "bytes": 4993,
-      "sha256": "74f0142412ee31ef3485beae6b2d6ae4e50e78bd58a3eebe934e90d3ee0d1eb2"
+      "bytes": 6396,
+      "sha256": "f5fa7343122e9ceeb78b4d555bba9aede0aac066265205da787e3f9f94a1951f"
     },
     {
       "path": "docs/generated/author_metadata.tex",
@@ -610,8 +610,8 @@
     },
     {
       "path": "scripts/package_delivery.py",
-      "bytes": 19021,
-      "sha256": "8fa94c37a76649eb0ca7d23cab6a13a9ba4470c6315aefd20c85637f92a70ca3"
+      "bytes": 26588,
+      "sha256": "22b5c83c97d042046d53b7a21e6202770768899c1aed6b491f08d385a4f2484a"
     },
     {
       "path": "scripts/plot_results.py",
@@ -650,8 +650,8 @@
     },
     {
       "path": "scripts/verify_delivery.py",
-      "bytes": 8975,
-      "sha256": "363fbf27e55598c2c0a23297bc6a1766bbafe9a85deddd2c756028228a35f40e"
+      "bytes": 10083,
+      "sha256": "4aa8a7e16ca850bc6f670633b3d001c30cd0d636092f8ad2098ef058bc8a9a0c"
     },
     {
       "path": "src/freetacman_fusion/__init__.py",
@@ -764,5 +764,5 @@
       "sha256": "cc4fa258aa90115ad6afbd8ca5555f448880b29a971398bf1a20ee5f240b45f7"
     }
   ],
-  "scope": "Source code, fixed data manifests, documentation/report sources, third-party sources, tests, and figure assets. Trained weights, prediction evidence, demo arrays, final PDF/PPT, raw data, and full caches are distributed separately in the complete submission or evidence packages."
+  "scope": "Repository source, fixed data manifests, existing documentation/report sources, third-party sources, tests and experimental figures. Personal deliverables and report builds are excluded."
 }

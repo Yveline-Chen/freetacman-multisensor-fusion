@@ -1,10 +1,10 @@
 {
   "format_version": 1,
   "build_status": "frozen",
-  "created_at_utc": "2026-11-27T11:05:51.744750+00:00",
+  "created_at_utc": "2026-11-29T14:28:10.879693+00:00",
   "archive_limit_bytes": 22000000,
   "archive_size_rule": "Every complete ZIP is strictly below 22,000,000 bytes, including ZIP metadata.",
-  "reconstruction": "From the repository root, run python scripts/verify_delivery.py --mode evidence, then python scripts/unpack_evidence.py. Every archive preserves original results/ and docs/build/ evidence paths. The full submission ZIP already contains these directories.",
+  "reconstruction": "From the repository root, run python scripts/verify_delivery.py --mode evidence, then python scripts/unpack_evidence.py. Every archive preserves original results/ paths. Personal report and presentation outputs, extracted text, and report build records are excluded.",
   "counts": {
     "checkpoints": 36,
     "formal_prediction_pairs": 1221,
@@ -22,24 +22,9 @@
   "archives": [
     {
       "path": "evidence_part_01.zip",
-      "bytes": 18573036,
-      "sha256": "286ce7e1be4cac93fb381e44dfffccaaa82c701fc47e8eed5b3c7743f2a01e09",
+      "bytes": 17857142,
+      "sha256": "b8a6a57fb144354d46f105818c2eb8ae132c83dd6506c9397ee596b66c935661",
       "members": [
-        "docs/build/build_receipt.json",
-        "docs/build/build_step_1.log",
-        "docs/build/build_step_2.log",
-        "docs/build/build_step_3.log",
-        "docs/build/build_step_4.log",
-        "docs/build/compile_stdout.log",
-        "docs/build/report.aux",
-        "docs/build/report.bbl",
-        "docs/build/report.blg",
-        "docs/build/report.log",
-        "docs/build/report.out",
-        "docs/build/report.pdf",
-        "docs/build/report_fonts.txt",
-        "docs/build/report_quality_receipt.json",
-        "docs/build/report_text.txt",
         "results/case_analysis.log",
         "results/case_selection_protocol.json",
         "results/cases.json",
@@ -2849,81 +2834,6 @@
     }
   ],
   "files": [
-    {
-      "path": "docs/build/build_receipt.json",
-      "bytes": 381,
-      "sha256": "4588a0b91ae87683fcaefcecb2a551f02e87b66e91db5639c5a04125945f1501"
-    },
-    {
-      "path": "docs/build/build_step_1.log",
-      "bytes": 9959,
-      "sha256": "c0c68cc8fe1a0c953d4becc184d359066e4faa46ab8e46d2753bb7c3610f4f02"
-    },
-    {
-      "path": "docs/build/build_step_2.log",
-      "bytes": 351,
-      "sha256": "a4947659ff96b9819df5decf23c1f0602e25eb56fd7b707aa8754bb3154c77d6"
-    },
-    {
-      "path": "docs/build/build_step_3.log",
-      "bytes": 9959,
-      "sha256": "c0c68cc8fe1a0c953d4becc184d359066e4faa46ab8e46d2753bb7c3610f4f02"
-    },
-    {
-      "path": "docs/build/build_step_4.log",
-      "bytes": 9959,
-      "sha256": "c0c68cc8fe1a0c953d4becc184d359066e4faa46ab8e46d2753bb7c3610f4f02"
-    },
-    {
-      "path": "docs/build/compile_stdout.log",
-      "bytes": 10205,
-      "sha256": "6db7404e1566c7ad3a5ba355548c259d8ac60de6887f618e9c9a27594f079d9e"
-    },
-    {
-      "path": "docs/build/report.aux",
-      "bytes": 11877,
-      "sha256": "4b813d725c473c98a5d4fd34e8a3479c24be1a6111444a8257129dc9916f8aa0"
-    },
-    {
-      "path": "docs/build/report.bbl",
-      "bytes": 3779,
-      "sha256": "20338984ca5a43a3843a70f4af801bc22c5ef15169d794d3d8ae3be37b2fc3e0"
-    },
-    {
-      "path": "docs/build/report.blg",
-      "bytes": 1408,
-      "sha256": "0db30daeb99f56eb949ed383aa6f1245b30d27a2d18098f9a453551b5d6e4ebb"
-    },
-    {
-      "path": "docs/build/report.log",
-      "bytes": 25946,
-      "sha256": "7bac57cae8a313e7d90a045d08b51774b4dcfcf9629ba990250789ab73ba16fe"
-    },
-    {
-      "path": "docs/build/report.out",
-      "bytes": 6662,
-      "sha256": "f5daa1b327f9290ba11d9c2199357da5c81fd7036b48954a70e06cf62e78d18d"
-    },
-    {
-      "path": "docs/build/report.pdf",
-      "bytes": 689773,
-      "sha256": "364ba09716e73becd7cb17c7a5e58445d6256b1adb352fdf7c3d2795cef823c9"
-    },
-    {
-      "path": "docs/build/report_fonts.txt",
-      "bytes": 2444,
-      "sha256": "f488442d80b5677788d18fa01e2e06b18269ee4f4c000e9f6235a4e6d7ec64b3"
-    },
-    {
-      "path": "docs/build/report_quality_receipt.json",
-      "bytes": 962,
-      "sha256": "1cf25cc54fea88c7c2af1e6971c36a4af86f686fb418d0d229bdf130843a27c2"
-    },
-    {
-      "path": "docs/build/report_text.txt",
-      "bytes": 37858,
-      "sha256": "c8e63aab5854d4102ac474a5d14faf15f4d4a25f6aa7eb71a5fcc7526223db33"
-    },
     {
       "path": "results/case_analysis.log",
       "bytes": 695,
@@ -16636,6 +16546,10 @@
     }
   ],
   "excluded": [
+    "delivery/",
+    "docs/build/",
+    "docs/build_probe/",
+    "personal report and presentation outputs",
     "data/raw",
     "data/samples",
     "data/features/*.npz",
@@ -16643,5 +16557,6 @@
     "temporary QA images",
     ".venv",
     "node_modules"
-  ]
+  ],
+  "scope": "experimental_results"
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare a real-data demo and freeze compact, independently verifiable delivery archives."""
+"""Prepare experimental evidence and separate repository snapshots from private deliverables."""
 
 from __future__ import annotations
 
@@ -21,6 +21,9 @@ PART_TARGET = 20_500_000
 TOP_DIRECTORIES = ("src", "scripts", "configs", "manifests", "docs", "third_party", "tests", "demo", "artifacts", "results", "delivery", ".github")
 TOP_FILES = ("README.md", "requirements.txt", "pyproject.toml", "LICENSE", ".gitignore")
 IGNORED_PARTS = {"__pycache__", ".pytest_cache", "node_modules", "build_probe", "qa"}
+PRIVATE_OUTPUT_PREFIXES = ("delivery/", "docs/build/", "docs/build_probe/", "private/", "docs/private/")
+PRIVATE_DELIVERABLE_NAMES = {"FreeTacMan_Multisensor_Report.pdf", "FreeTacMan_Multisensor_Presentation.pdf"}
+PUBLIC_DIRECTORIES = tuple(name for name in TOP_DIRECTORIES if name not in ("results", "delivery"))
 
 
 def write_json(path: Path, value: dict) -> None:
@@ -44,6 +47,11 @@ def included(path: Path, root: Path = ROOT) -> bool:
     relative = path.relative_to(root)
     temporary_report_image = relative.as_posix().startswith("docs/build/") and path.suffix.lower() in (".png", ".jpg", ".jpeg")
     return path.is_file() and not temporary_report_image and not any(part in IGNORED_PARTS for part in relative.parts) and not relative.name.endswith((".pyc", ".tmp", ".lock"))
+
+
+def repository_included(path: Path, root: Path = ROOT) -> bool:
+    relative = path.relative_to(root).as_posix()
+    return included(path, root) and not relative.startswith(PRIVATE_OUTPUT_PREFIXES) and path.name not in PRIVATE_DELIVERABLE_NAMES and path.suffix.lower() not in (".ppt", ".pptx") and ".local." not in path.name
 
 
 def check_formal_outputs(root: Path) -> dict:
@@ -152,8 +160,13 @@ def build_evidence(root: Path, *, frozen: bool = False) -> dict:
     counts = check_formal_outputs(root)
     receipt = root / "data/features/extraction.json"
     if receipt.exists():
-        shutil.copyfile(receipt, root / "results/features_extraction.json")
-    evidence_paths = [path for folder in (root / "results", root / "docs/build") for path in folder.rglob("*") if included(path, root)]
+        saved_receipt = root / "results/features_extraction.json"
+        if saved_receipt.exists() and sha256(receipt) != sha256(saved_receipt):
+            raise ValueError("The current feature receipt differs from frozen experiment evidence; packaging cannot replace it")
+        if not saved_receipt.exists():
+            shutil.copyfile(receipt, saved_receipt)
+    # Personal report builds, including extracted report text, are never experimental evidence.
+    evidence_paths = [path for path in (root / "results").rglob("*") if included(path, root)]
     files = [file_record(path, root) for path in sorted(evidence_paths)]
     groups = []
     current = []
@@ -170,10 +183,25 @@ def build_evidence(root: Path, *, frozen: bool = False) -> dict:
         size += cost
     if current:
         groups.append(current)
+    previous = None
+    previous_path = root / "evidence_manifest.json"
+    if previous_path.exists():
+        verify_evidence(root)
+        previous = json.loads(previous_path.read_text(encoding="utf-8"))
+        previous_files = {item["path"]: item for item in previous["files"]}
+        current_files = {item["path"]: item for item in files}
+        if all(previous_files.get(name) == record for name, record in current_files.items()):
+            # Retain existing partitions when removing non-experimental files. This avoids
+            # rewriting unaffected archives and makes their byte identity independently clear.
+            groups = [[current_files[name] for name in archive["members"] if name in current_files] for archive in previous["archives"]]
+            groups = [group for group in groups if group]
     archives = []
     for index, group in enumerate(groups, 1):
         path = root / f"evidence_part_{index:02d}.zip"
-        write_zip(path, group, root)
+        old_archive = next((item for item in previous["archives"] if item["path"] == path.name), None) if previous else None
+        group_names = [record["path"] for record in group]
+        if old_archive is None or old_archive["members"] != group_names or any(previous_files[name] != record for name, record in zip(group_names, group)):
+            write_zip(path, group, root)
         archive = file_record(path, root)
         if archive["bytes"] >= ARCHIVE_LIMIT:
             raise ValueError(f"Evidence shard exceeds strict 22 MB limit: {path}")
@@ -184,9 +212,54 @@ def build_evidence(root: Path, *, frozen: bool = False) -> dict:
     for previous in root.glob("evidence_part_*.zip"):
         if previous.name not in expected:
             previous.unlink()
-    manifest = {"format_version": 1, "build_status": "frozen" if frozen else "candidate", "created_at_utc": utc_now(), "archive_limit_bytes": ARCHIVE_LIMIT, "archive_size_rule": "Every complete ZIP is strictly below 22,000,000 bytes, including ZIP metadata.", "reconstruction": "From the repository root, run python scripts/verify_delivery.py --mode evidence, then python scripts/unpack_evidence.py. Every archive preserves original results/ and docs/build/ evidence paths. The full submission ZIP already contains these directories.", "counts": counts, "archives": archives, "files": files, "excluded": ["data/raw", "data/samples", "data/features/*.npz", "data/features_pilot", "temporary QA images", ".venv", "node_modules"]}
+    manifest = {"format_version": 1, "build_status": "frozen" if frozen else "candidate", "created_at_utc": utc_now(), "archive_limit_bytes": ARCHIVE_LIMIT, "archive_size_rule": "Every complete ZIP is strictly below 22,000,000 bytes, including ZIP metadata.", "reconstruction": "From the repository root, run python scripts/verify_delivery.py --mode evidence, then python scripts/unpack_evidence.py. Every archive preserves original results/ paths. Personal report and presentation outputs, extracted text, and report build records are excluded.", "counts": counts, "archives": archives, "files": files, "excluded": ["delivery/", "docs/build/", "docs/build_probe/", "personal report and presentation outputs", "data/raw", "data/samples", "data/features/*.npz", "data/features_pilot", "temporary QA images", ".venv", "node_modules"]}
+    manifest["scope"] = "experimental_results"
     write_json(root / "evidence_manifest.json", manifest)
     verify_evidence(root)
+    return manifest
+
+
+def package_repository(root: Path, output: Path) -> dict:
+    """Stage only repository files; never run private finalization or model inference."""
+    output = output.resolve()
+    if output == root or root.is_relative_to(output):
+        raise ValueError("Repository staging must not replace the project or an ancestor")
+    if output.exists() and any(output.iterdir()):
+        raise ValueError(f"Use an empty staging directory: {output}")
+    metadata_path = root / "configs/submission_metadata.json"
+    if metadata_path.exists():
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        if any(author.get(key) for author in metadata.get("authors", []) for key in ("name", "student_id", "affiliation", "verified_contribution")):
+            raise ValueError("Keep populated personal submission metadata in a private copy; repository metadata must remain a blank template")
+    evidence = build_evidence(root, frozen=True)
+    paths = [root / name for name in TOP_FILES if (root / name).is_file()]
+    for directory in PUBLIC_DIRECTORIES:
+        paths.extend(path for path in (root / directory).rglob("*") if repository_included(path, root))
+    public_files = [file_record(path, root) for path in sorted(set(paths))]
+    source_files = [record for record in public_files if not record["path"].startswith("demo/")]
+    source_files.extend(record for record in evidence["files"] if record["path"].startswith("results/figures/"))
+    source_files.sort(key=lambda record: record["path"])
+    source_digest = hashlib.sha256(json.dumps(source_files, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    source_manifest = {"format_version": 1, "frozen_at_utc": utc_now(), "source_snapshot_sha256": source_digest, "files": source_files, "scope": "Repository source, fixed data manifests, existing documentation/report sources, third-party sources, tests and experimental figures. Personal deliverables and report builds are excluded."}
+    write_json(root / "source_manifest.json", source_manifest)
+    source_output = root / "dist" / SOURCE_NAME
+    write_zip(source_output, [*source_files, file_record(root / "source_manifest.json", root)], root, prefix="freetacman-fusion/")
+    if source_output.stat().st_size >= 25_000_000:
+        raise ValueError("Source snapshot exceeds the 25 MB GitHub upload target")
+    files = sorted([*public_files, *evidence["files"], file_record(root / "evidence_manifest.json", root), file_record(root / "source_manifest.json", root)], key=lambda record: record["path"])
+    manifest = {"format_version": 1, "frozen_at_utc": utc_now(), "project": "FreeTacMan multisensor fusion", "scope": "github_repository", "archive_prefix": "freetacman-fusion/", "source_snapshot_sha256": source_digest, "counts": evidence["counts"], "required_deliverables": {}, "files": files, "total_files_without_this_manifest": len(files), "total_uncompressed_bytes_without_this_manifest": sum(record["bytes"] for record in files), "excluded": {"personal_deliverables": "Reports, presentations and previews are kept separately; delivery/ is not included.", "report_builds": "docs/build/ and docs/build_probe/ are excluded, including extracted report text and build records.", "private_submission": "The full personal submission ZIP is not staged for GitHub.", "raw_data_and_caches": "Reproduce from the pinned data manifests and extraction receipt; only the small real demo is included."}, "reproduction": {"verify_repository": "python scripts/verify_delivery.py", "restore_evidence": "python scripts/unpack_evidence.py", "verify_extracted": "python scripts/verify_delivery.py --mode files", "demo": "python scripts/demo.py"}}
+    write_json(root / "delivery_manifest.json", manifest)
+    upload_files = [*public_files, file_record(root / "evidence_manifest.json", root), file_record(root / "source_manifest.json", root), file_record(root / "delivery_manifest.json", root), file_record(source_output, root), *[file_record(root / archive["path"], root) for archive in evidence["archives"]]]
+    output.mkdir(parents=True, exist_ok=True)
+    for record in upload_files:
+        destination = output / record["path"]
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / record["path"], destination)
+        verify_file(destination, record)
+    verification = {"evidence": verify_evidence(output), "source": verify_snapshot(output / "dist" / SOURCE_NAME, "source_manifest.json", output / "source_manifest.json"), "files": verify_files(output, archive_backed=True)}
+    receipt = {"status": "verified", "scope": "github_repository", "output": str(output), "source_snapshot_sha256": source_digest, "files": upload_files, "verification": verification}
+    write_json(output.parent / (output.name + "_upload_manifest.json"), receipt)
+    print(json.dumps({"staging": str(output), "upload_files": len(upload_files), "experimental_evidence_files": len(evidence["files"]), "status": "verified"}, indent=2), flush=True)
     return manifest
 
 
@@ -238,8 +311,9 @@ def finalize(root: Path, *, report: Path, slides: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("prepare-demo", "evidence", "finalize"))
+    parser.add_argument("command", choices=("prepare-demo", "evidence", "github", "finalize"))
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--output", type=Path, help="Empty repository staging directory for the github command (default: dist/github)")
     parser.add_argument("--report", type=Path, default=Path("delivery/FreeTacMan_Multisensor_Report.pdf"))
     parser.add_argument("--slides", type=Path, default=Path("delivery/FreeTacMan_Multisensor_Presentation.pptx"))
     args = parser.parse_args()
@@ -248,6 +322,8 @@ def main() -> None:
         prepare_demo(root)
     elif args.command == "evidence":
         build_evidence(root)
+    elif args.command == "github":
+        package_repository(root, args.output or root / "dist/github")
     else:
         report = args.report if args.report.is_absolute() else root / args.report
         slides = args.slides if args.slides.is_absolute() else root / args.slides

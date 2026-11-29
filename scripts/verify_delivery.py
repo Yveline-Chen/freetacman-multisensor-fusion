@@ -90,6 +90,8 @@ def verify_evidence(root: Path) -> dict:
     manifest_path = root / "evidence_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     all_files = record_map(manifest["files"])
+    if manifest.get("scope") == "experimental_results" and any(not name.startswith("results/") for name in all_files):
+        raise ValueError("Experimental evidence may contain only results/ files")
     seen = set()
     summaries = []
     declared_archives = []
@@ -136,10 +138,16 @@ def verify_submission(path: Path, manifest_path: Path | None = None) -> dict:
 
 def verify_files(root: Path, *, archive_backed: bool = False) -> dict:
     manifest = json.loads((root / "delivery_manifest.json").read_text(encoding="utf-8"))
-    archived = set()
+    records = record_map(manifest["files"])
+    if manifest.get("scope") == "github_repository":
+        if manifest.get("required_deliverables"):
+            raise ValueError("A repository manifest cannot require personal deliverables")
+        if any(name.startswith(("delivery/", "docs/build/", "docs/build_probe/", "private/", "docs/private/")) or name.lower().endswith((".ppt", ".pptx")) or ".local." in Path(name).name for name in records):
+            raise ValueError("A repository manifest contains private deliverable paths")
+    archived = {}
     if archive_backed:
         evidence = json.loads((root / "evidence_manifest.json").read_text(encoding="utf-8"))
-        archived = set(record_map(evidence["files"]))
+        archived = record_map(evidence["files"])
     checked = 0
     from_archive = 0
     for record in manifest["files"]:
@@ -147,6 +155,8 @@ def verify_files(root: Path, *, archive_backed: bool = False) -> dict:
         safe_relative(name)
         path = root / name
         if not path.exists() and name in archived:
+            if archived[name] != record:
+                raise ValueError(f"Repository and evidence records differ: {name}")
             from_archive += 1
             continue
         verify_file(path, record)
@@ -178,20 +188,22 @@ def main() -> None:
     args = parser.parse_args()
     root = args.root.resolve()
     result = {"status": "ok", "mode": args.mode}
+    manifest_path = root / "delivery_manifest.json"
+    repository_scope = manifest_path.exists() and json.loads(manifest_path.read_text(encoding="utf-8")).get("scope") == "github_repository"
     if args.mode in ("auto", "evidence") and (root / "evidence_manifest.json").exists():
         if args.mode == "evidence" or list(root.glob("evidence_part_*.zip")):
             result["evidence"] = verify_evidence(root)
     elif args.mode == "evidence":
         raise SystemExit("evidence_manifest.json is absent")
     submission = args.submission or root / "dist" / SUBMISSION_NAME
-    if args.mode == "submission" or (args.mode == "auto" and submission.exists()):
-        result["submission"] = verify_submission(submission, root / "delivery_manifest.json")
+    if args.mode == "submission" or (args.mode == "auto" and not repository_scope and submission.exists()):
+        result["submission"] = verify_submission(submission, None if repository_scope else manifest_path)
     source = root / "dist" / SOURCE_NAME
     if args.mode == "auto" and source.exists():
         result["source"] = verify_snapshot(source, "source_manifest.json", root / "source_manifest.json")
     if args.mode in ("auto", "files"):
         result["files"] = verify_files(root, archive_backed="evidence" in result)
-    if args.mode == "auto":
+    if args.mode == "auto" and not repository_scope:
         result["checksums"] = verify_checksums(root)
     text = json.dumps(result, indent=2) + "\n"
     if args.output:

@@ -2,7 +2,7 @@
 
 **面向模态缺失与观测退化的视觉—触觉—运动状态融合操作识别——基于 FreeTacMan 的实验研究**
 
-本项目完成多传感器课程任务三：使用真实 FreeTacMan 示范，根据场景视觉 V、两路光学触觉组成的 T，以及相对运动状态 S，识别八类操作。代码包含单模态、简单融合、官方 EmbraceNet 模块、质量感知门控、消融、像素退化、缺失模态和时间错位实验。
+本项目使用真实 FreeTacMan 示范，根据场景视觉 V、两路光学触觉组成的 T，以及相对运动状态 S，识别八类操作。代码包含单模态、简单融合、官方 EmbraceNet 模块、质量感知门控、消融、像素退化、缺失模态和时间错位实验。
 
 GitHub：<https://github.com/Yveline-Chen/freetacman-multisensor-fusion>
 
